@@ -159,7 +159,7 @@ window.INGREDIENTS = [
   more:'1% over the counter in many countries, 2% by prescription. Used as a short-contact wash. If your "acne" is itchy, uniform and clustered on the forehead, chest or back, this is the test that settles it.',
   v:{acne:0, fungal:2, rosacea:1, eczema:0, sensitive:0, preg:0} },
 
-{ n:'Tea Tree Oil', aka:['Melaleuca Alternifolia Leaf Oil'], cat:'Essential oil', ev:'moderate', com:0, irr:2, f:['eo','sensitiser'],
+{ n:'Tea Tree Oil', aka:['Melaleuca Alternifolia Leaf Oil','Tea Tree Leaf Oil'], cat:'Essential oil', ev:'moderate', com:0, irr:2, f:['eo','sensitiser'],
   does:'A genuinely antibacterial essential oil — and a genuinely common cause of allergic reactions.',
   more:'5% tea tree oil beats placebo for mild acne, though more slowly than benzoyl peroxide. The catch is that oxidised tea tree oil is one of the most frequent causes of allergic contact dermatitis in cosmetics. Never apply it neat.',
   v:{acne:0, fungal:-1, rosacea:-1, eczema:-2, sensitive:-2, preg:-1},
@@ -562,7 +562,7 @@ window.INGREDIENTS = [
   more:'Must be declared as a fragrance allergen in the EU, which is why it looks alarming on a label. At preservative levels it is fine for most people.',
   v:{acne:1, fungal:1, rosacea:0, eczema:0, sensitive:-1, preg:1} },
 
-{ n:'Disodium EDTA', aka:['Tetrasodium EDTA'], cat:'Chelator', ev:'strong', com:0, irr:0,
+{ n:'Disodium EDTA', aka:['Tetrasodium EDTA','Edetate Disodium','EDTA-2Na'], cat:'Chelator', ev:'strong', com:0, irr:0,
   does:'Grabs onto trace metals so the preservative can do its job and the formula stays stable.',
   v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
 
@@ -707,7 +707,7 @@ window.INGREDIENTS = [
   does:'A fermented sugar thickener. Inert and universally tolerated.',
   v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
 
-{ n:'Water', aka:['Aqua','Eau'], cat:'Solvent', ev:'strong', com:0, irr:0,
+{ n:'Water', aka:['Aqua','Eau','Purified Water','Aqua/Water/Eau'], cat:'Solvent', ev:'strong', com:0, irr:0,
   does:'The base of most products. First on the list simply means it is mostly water.',
   v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
 
@@ -752,6 +752,326 @@ window.INGREDIENTS = [
   does:'Adjusts a formula to the right pH. Fully neutralised in the finished product.',
   more:'Alarming as a raw material, inert once it has done its job. Its presence usually means someone bothered to control pH properly.',
   v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} }
+,
+/* ——— FORMULATION WORKHORSES ————————————————————————————————
+   The ingredients that fill out a real INCI list. Mostly inert, but a
+   label read is only honest if it can name them instead of shrugging. */
+{ n:'Cocamidopropyl Hydroxysultaine', aka:[], cat:'Surfactant', ev:'moderate', com:0, irr:0,
+  does:'A very mild foaming agent, gentler than the betaine it is related to.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Sodium Lauroyl Sarcosinate', aka:['Sodium Cocoyl Sarcosinate'], cat:'Surfactant', ev:'moderate', com:0, irr:0,
+  does:'A soft, low-stripping cleanser that foams without the tight after-feel of sulfates.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Sodium Methyl Cocoyl Taurate', aka:['Sodium Cocoyl Glutamate','Sodium Lauroyl Glutamate'], cat:'Surfactant', ev:'moderate', com:0, irr:0,
+  does:'An amino-acid-derived cleanser used in the gentler end of face washes.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Caprylyl Glycol', aka:['1,2-Hexanediol','Hexanediol'], cat:'Preservative booster', ev:'moderate', com:0, irr:0,
+  does:'A hydrating glycol that also makes the real preservative work harder, so less of it is needed.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Ethylhexylglycerin', aka:[], cat:'Preservative booster', ev:'moderate', com:0, irr:0,
+  does:'A skin-conditioning preservative booster, almost always paired with phenoxyethanol.',
+  more:'Very occasionally an irritant in leave-on products, but reactions are rare.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:0, preg:1} },
+
+{ n:'Chlorphenesin', aka:[], cat:'Preservative', ev:'moderate', com:0, irr:0,
+  does:'A mild preservative used alongside others to cover a wider range of microbes.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Sodium Dehydroacetate', aka:['Dehydroacetic Acid'], cat:'Preservative', ev:'moderate', com:0, irr:0,
+  does:'A gentle preservative common in products marketed as paraben-free.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Hydroxyacetophenone', aka:[], cat:'Preservative booster', ev:'limited', com:0, irr:0,
+  does:'An antioxidant that helps preserve a formula without being a preservative itself.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Glyceryl Stearate', aka:['Glyceryl Stearate SE'], cat:'Emulsifier', ev:'moderate', com:1, irr:0, f:['fungal'],
+  does:'Holds oil and water together and leaves skin feeling soft. In almost every cream you own.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'PEG-100 Stearate', aka:[], cat:'Emulsifier', ev:'moderate', com:0, irr:0, f:['fungal'],
+  does:'The partner emulsifier to glyceryl stearate. Inert, and everywhere.',
+  more:'PEGs carry a reputation for penetration enhancement that does not hold up at cosmetic use levels.',
+  v:{acne:1, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Ceteareth-20', aka:['Ceteareth-6','Steareth-20','Steareth-21'], cat:'Emulsifier', ev:'moderate', com:0, irr:1,
+  does:'A synthetic emulsifier that keeps a lotion from splitting.',
+  v:{acne:0, fungal:1, rosacea:0, eczema:0, sensitive:0, preg:1} },
+
+{ n:'Cetearyl Glucoside', aka:['Sorbitan Olivate','Cetearyl Olivate'], cat:'Emulsifier', ev:'limited', com:1, irr:0, f:['fungal'],
+  does:'A plant-derived emulsifier used in gentler and natural-positioned creams.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Stearic Acid', aka:['Palmitic Acid','Myristic Acid'], cat:'Fatty acid', ev:'moderate', com:2, irr:0, f:['fungal'],
+  does:'A waxy fatty acid that thickens creams and gives them their opaque, rich texture.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Behentrimonium Methosulfate', aka:[], cat:'Emulsifier', ev:'limited', com:0, irr:0,
+  does:'A soft conditioning emulsifier. Despite the name it is not a sulfate detergent.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Isohexadecane', aka:['Isododecane','Hydrogenated Polyisobutene','Polyisobutene'], cat:'Emollient', ev:'limited', com:0, irr:0,
+  does:'A light synthetic hydrocarbon that spreads easily and does not feed yeast.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Dicaprylyl Carbonate', aka:['Coco-Caprylate/Caprate','Cetyl Ethylhexanoate','Neopentyl Glycol Diheptanoate'], cat:'Emollient', ev:'limited', com:1, irr:0, f:['fungal'],
+  does:'A dry-feeling ester used to make sunscreens and lotions less greasy.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Octyldodecanol', aka:[], cat:'Emollient', ev:'limited', com:2, irr:0, f:['fungal'],
+  does:'A fatty alcohol that softens and helps dissolve sunscreen filters.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Diisostearyl Malate', aka:[], cat:'Emollient', ev:'limited', com:3, irr:0, f:['clog','fungal'],
+  does:'A glossy, cushiony ester that gives lipstick and gloss their shine. Moderately pore-clogging.',
+  v:{acne:-1, fungal:-2, rosacea:0, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Ammonium Acryloyldimethyltaurate/VP Copolymer', aka:['Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer','Sodium Polyacrylate'], cat:'Texture', ev:'limited', com:0, irr:0,
+  does:'A synthetic gelling polymer that gives serums their slip and body.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Dimethicone Crosspolymer', aka:['Polysilicone-11','Polymethylsilsesquioxane','Phenyl Trimethicone'], cat:'Silicone', ev:'moderate', com:0, irr:0,
+  does:'Silicone elastomers that blur pores and give primers their velvety slip.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Lauryl PEG-9 Polydimethylsiloxyethyl Dimethicone', aka:['Cetyl PEG/PPG-10/1 Dimethicone','PEG-10 Dimethicone'], cat:'Emulsifier', ev:'limited', com:0, irr:0,
+  does:'A silicone emulsifier that keeps water-in-silicone foundations and sunscreens stable.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Nylon-12', aka:['Methyl Methacrylate Crosspolymer','Boron Nitride','Synthetic Fluorphlogopite'], cat:'Texture', ev:'limited', com:0, irr:0,
+  does:'Soft synthetic powders that soften focus, absorb oil and stop makeup looking flat.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:0, sensitive:1, preg:1} },
+
+{ n:'Aluminum Starch Octenylsuccinate', aka:['Zinc Stearate','Magnesium Stearate'], cat:'Absorbent', ev:'limited', com:1, irr:0,
+  does:'Starch and mineral powders that mattify and help powder makeup cling.',
+  v:{acne:0, fungal:0, rosacea:1, eczema:0, sensitive:1, preg:1} },
+
+{ n:'Adenosine', aka:[], cat:'Peptide', ev:'moderate', com:0, irr:0,
+  does:'A cell-signalling molecule with approved anti-wrinkle claims in Korea. Gentle and stable.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Arginine', aka:['Glycine','Serine','Amino Acids'], cat:'Humectant', ev:'limited', com:0, irr:0,
+  does:'Amino acids used to hydrate and to neutralise acidic formulas.',
+  v:{acne:1, fungal:0, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Dipotassium Glycyrrhizate', aka:['Glycyrrhizic Acid'], cat:'Soothing', ev:'moderate', com:0, irr:0,
+  does:'The water-soluble calming fraction of licorice root. Quietly excellent for redness.',
+  v:{acne:1, fungal:1, rosacea:2, eczema:2, sensitive:2, preg:1} },
+
+{ n:'Tromethamine', aka:['TEA','Aminomethyl Propanol','Sodium Citrate'], cat:'pH adjuster', ev:'moderate', com:0, irr:0,
+  does:'Neutralises an acidic formula to a pH your skin can tolerate.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Ethylhexyl Salicylate', aka:['Octisalate'], cat:'UV filter', ev:'strong', com:0, irr:0,
+  does:'A mild UVB filter that also dissolves the other filters in a chemical sunscreen.',
+  v:{acne:1, fungal:1, rosacea:0, eczema:0, sensitive:0, preg:0} },
+
+{ n:'Ethylhexyl Triazone', aka:['Uvinul T 150','Diethylhexyl Butamido Triazone'], cat:'UV filter', ev:'strong', com:0, irr:0,
+  does:'A very efficient, very photostable UVB filter used across Europe and Asia.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Diethylamino Hydroxybenzoyl Hexyl Benzoate', aka:['Uvinul A Plus'], cat:'UV filter', ev:'strong', com:0, irr:0,
+  does:'A modern, stable UVA filter — the reason many Asian and European sunscreens feel weightless.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Drometrizole Trisiloxane', aka:['Mexoryl XL','Terephthalylidene Dicamphor Sulfonic Acid','Mexoryl SX'], cat:'UV filter', ev:'strong', com:0, irr:0,
+  does:'Photostable broad-spectrum filters developed by L’Oréal, strong in the long-UVA range.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Butylene Glycol Dicaprylate/Dicaprate', aka:[], cat:'Emollient', ev:'limited', com:1, irr:0, f:['fungal'],
+  does:'A light ester blend used to thin heavy textures.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Hydrogenated Lecithin', aka:['Lecithin'], cat:'Emulsifier', ev:'moderate', com:0, irr:0, f:['fungal'],
+  does:'A phospholipid emulsifier that doubles as a barrier lipid.',
+  v:{acne:0, fungal:-1, rosacea:1, eczema:2, sensitive:1, preg:1} },
+
+{ n:'Sodium Citrate', aka:['Sodium Gluconate'], cat:'Chelator', ev:'moderate', com:0, irr:0,
+  does:'Buffers pH and mops up trace metals so the formula stays stable.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Hydroxyethylcellulose', aka:['Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer','Sclerotium Gum'], cat:'Texture', ev:'moderate', com:0, irr:0,
+  does:'Thickeners that give gels and essences their body. Inert.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} }
+,
+/* ——— MINOR & INERT ————————————————————————————————————————
+   Low-drama entries so a real label reads as understood rather than
+   half-unknown. Several are esters, which matters for fungal acne. */
+{ n:'Isononyl Isononanoate', aka:['Isodecyl Neopentanoate','Isopropyl Lauroyl Sarcosinate'], cat:'Emollient', ev:'limited', com:2, irr:0, f:['fungal'],
+  does:'A dry-touch ester that stops sunscreens and foundations feeling greasy.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Dibutyl Adipate', aka:['Diisopropyl Sebacate','Diisopropyl Adipate'], cat:'Emollient', ev:'limited', com:1, irr:0, f:['fungal'],
+  does:'A thin ester that dissolves sunscreen filters so they spread evenly.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Butyloctyl Salicylate', aka:[], cat:'Emollient', ev:'limited', com:1, irr:0, f:['fungal'],
+  does:'A salicylate ester that boosts UV filters and adds shine. Not an exfoliant.',
+  more:'Despite the salicylate name it does nothing for blackheads — it is a solvent, not salicylic acid.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Dimethyl Isosorbide', aka:['Ethoxydiglycol','Pentylene Glycol','Methylpropanediol','Hexylene Glycol'], cat:'Solvent', ev:'moderate', com:0, irr:0,
+  does:'Penetration-enhancing solvents that dissolve stubborn actives and carry them in.',
+  more:'They make an active work harder, which is a benefit and, on reactive skin, occasionally the reason a product stings.',
+  v:{acne:1, fungal:1, rosacea:0, eczema:0, sensitive:0, preg:1} },
+
+{ n:'Sodium Lauroyl Lactylate', aka:['Sodium Stearoyl Lactylate','Polyglyceryl-3 Diisostearate'], cat:'Emulsifier', ev:'limited', com:0, irr:0, f:['fungal'],
+  does:'A mild emulsifier derived from lactic acid and fatty acids.',
+  v:{acne:0, fungal:-1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Isoceteth-20', aka:['Laureth-23','Laureth-7','Polyquaternium-10','Polyquaternium-7'], cat:'Emulsifier', ev:'limited', com:0, irr:0,
+  does:'Solubilisers and conditioning polymers that keep a formula clear and even.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:0, preg:1} },
+
+{ n:'Trisodium Ethylenediamine Disuccinate', aka:['Trisodium EDTA','Sodium Phytate'], cat:'Chelator', ev:'moderate', com:0, irr:0,
+  does:'A biodegradable stand-in for EDTA. Binds trace metals so the formula keeps.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'BHT', aka:['Butylated Hydroxytoluene','BHA (Butylated Hydroxyanisole)'], cat:'Antioxidant', ev:'moderate', com:0, irr:0,
+  does:'A synthetic antioxidant that stops the oils in a product going rancid.',
+  more:'Not to be confused with BHA the exfoliant — completely different thing, unfortunate abbreviation.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Dimethiconol', aka:['Cyclohexasiloxane','Caprylyl Methicone','Methicone'], cat:'Silicone', ev:'moderate', com:0, irr:0,
+  does:'Silicones that add slip and a soft, smoothed finish.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Triethoxycaprylylsilane', aka:['Aluminum Hydroxide','Disteardimonium Hectorite'], cat:'Texture', ev:'limited', com:0, irr:0,
+  does:'Coats mineral pigments and filters so they disperse instead of clumping.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Sodium Cocoamphoacetate', aka:['Coco-Betaine','Sodium Lauroyl Methyl Isethionate','Sodium Cocoyl Methyl Isethionate'], cat:'Surfactant', ev:'moderate', com:0, irr:0,
+  does:'Soft coconut-derived cleansers used to build a low-stripping face wash.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Zinc Gluconate', aka:['Zinc Sulfate'], cat:'Sebum control', ev:'limited', com:0, irr:0,
+  does:'A zinc salt used at low levels to nudge oil production down.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Octinoxate', aka:['Ethylhexyl Methoxycinnamate'], cat:'UV filter', ev:'strong', com:0, irr:1,
+  does:'A widely used UVB filter. Effective, but it degrades in sunlight fairly quickly.',
+  more:'Being phased out in some markets over reef and absorption concerns. Not a skin-safety problem for most people.',
+  v:{acne:0, fungal:1, rosacea:0, eczema:0, sensitive:-1, preg:-1} },
+
+{ n:'Acrylates/C10-30 Alkyl Acrylate Crosspolymer', aka:['Acrylates Crosspolymer','Polyacrylamide','Styrene/Acrylates Copolymer','C13-14 Isoparaffin'], cat:'Texture', ev:'moderate', com:0, irr:0,
+  does:'Gelling and film-forming polymers that hold a formula together.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Piroctone Olamine', aka:['Octopirox'], cat:'Antifungal', ev:'moderate', com:0, irr:0,
+  does:'An antifungal that targets malassezia, borrowed from anti-dandruff formulas.',
+  v:{acne:1, fungal:2, rosacea:1, eczema:1, sensitive:1, preg:0} },
+
+{ n:'Capryloyl Salicylic Acid', aka:['LHA'], cat:'Exfoliant', ev:'moderate', com:0, irr:1,
+  does:'A fattier, slower cousin of salicylic acid that exfoliates the very top layer evenly.',
+  v:{acne:2, fungal:1, rosacea:0, eczema:-1, sensitive:0, preg:0} },
+
+{ n:'4-Butylresorcinol', aka:['Resorcinol'], cat:'Brightener', ev:'moderate', com:0, irr:1,
+  does:'A strong tyrosinase blocker used for stubborn dark patches.',
+  v:{acne:0, fungal:1, rosacea:0, eczema:-1, sensitive:-1, preg:0} },
+
+{ n:'Ascorbyl Glucoside', aka:[], cat:'Antioxidant', ev:'limited', com:0, irr:0,
+  does:'A stable, gentle vitamin C derivative that converts slowly in the skin.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Caffeine', aka:[], cat:'Extract', ev:'limited', com:0, irr:0,
+  does:'A vasoconstrictor used for temporary de-puffing. Effects are short-lived.',
+  v:{acne:1, fungal:1, rosacea:0, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Magnesium Sulfate', aka:['Aluminum Stearates','Magnesium Myristate','Aluminum Starch'], cat:'Texture', ev:'limited', com:0, irr:0,
+  does:'Mineral salts used to stabilise emulsions and bind powders.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Cucumis Sativus Fruit Extract', aka:['Cucumber Extract','Viola Tricolor Extract','Rosmarinus Officinalis Leaf Extract','Camellia Oleifera Leaf Extract'], cat:'Extract', ev:'limited', com:0, irr:0,
+  does:'Botanical extracts included largely for marketing. Harmless, rarely decisive.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'PEG-6 Caprylic/Capric Glycerides', aka:['PEG-150 Pentaerythrityl Tetrastearate','PEG-40 Hydrogenated Castor Oil','Poloxamer 182','Sucrose Laurate','Sucrose Stearate'], cat:'Emulsifier', ev:'limited', com:0, irr:0, f:['fungal'],
+  does:'Solubilisers that let oils disperse into water. Inert on skin.',
+  v:{acne:1, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Mannitol', aka:['Xylitol','Rhamnose','Fructooligosaccharides','Sorbitol'], cat:'Humectant', ev:'limited', com:0, irr:0,
+  does:'Sugar alcohols that hold water and feed the skin’s own microbiome.',
+  v:{acne:1, fungal:0, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Cetrimonium Bromide', aka:['Cetrimonium Chloride','Iodopropynyl Butylcarbamate','Benzoic Acid','Ethyl Hexanediol'], cat:'Preservative', ev:'limited', com:0, irr:1,
+  does:'Antimicrobials and conditioning agents used at low levels to keep a product clean.',
+  v:{acne:1, fungal:1, rosacea:0, eczema:0, sensitive:0, preg:1} },
+
+{ n:'Cera Microcristallina', aka:['Ceresin','Paraffin','Microcrystalline Wax','Hydrolyzed Beeswax'], cat:'Occlusive', ev:'moderate', com:1, irr:0,
+  does:'Mineral waxes that give balms and ointments their structure and staying power.',
+  v:{acne:0, fungal:1, rosacea:1, eczema:2, sensitive:1, preg:1} },
+
+{ n:'Thioctic Acid', aka:['Alpha Lipoic Acid'], cat:'Antioxidant', ev:'limited', com:0, irr:1,
+  does:'A dual water- and oil-soluble antioxidant. Can tingle at higher levels.',
+  v:{acne:1, fungal:1, rosacea:0, eczema:0, sensitive:0, preg:0} },
+
+{ n:'Pantolactone', aka:['Sodium Ascorbyl Glucoside','Ahnfeltia Concinna Extract','Agar'], cat:'Humectant', ev:'limited', com:0, irr:0,
+  does:'Minor conditioning and gelling agents. No meaningful risk either way.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Calophyllum Inophyllum Seed Oil', aka:['Tamanu Oil','Persea Gratissima Oil','Avocado Oil','Carthamus Tinctorius Seed Oil','Safflower Oil','Sesamum Indicum Seed Oil','Decyl Oleate'], cat:'Oil', ev:'limited', com:2, irr:0, f:['fungal'],
+  does:'Heavier plant oils used to soften and seal. Fine on dry skin, risky on congested skin.',
+  v:{acne:-1, fungal:-2, rosacea:0, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Cannabis Sativa Seed Oil', aka:['Hemp Seed Oil'], cat:'Oil', ev:'limited', com:0, irr:0, f:['fungal'],
+  does:'A dry, linoleic-rich oil that sits well on oily skin. Contains no CBD.',
+  v:{acne:1, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Coumarin', aka:['Hexyl Cinnamal','Benzyl Salicylate','Hydroxycitronellal','Amyl Cinnamal'], cat:'Fragrance', ev:'strong', com:0, irr:2, f:['fragrance','sensitiser'],
+  does:'More of the EU’s named fragrance allergens — declared because they cause reactions often enough to require it.',
+  v:{acne:0, fungal:1, rosacea:-2, eczema:-2, sensitive:-2, preg:0} },
+
+{ n:'Blue 1', aka:['CI 42090','Red 7 Lake','Red 6','CI 15850','Yellow 5','CI 19140'], cat:'Pigment', ev:'moderate', com:1, irr:0,
+  does:'Synthetic colourants. Cosmetically inert for most people; a few red lakes are linked to breakouts.',
+  v:{acne:0, fungal:1, rosacea:0, eczema:0, sensitive:0, preg:1} },
+
+{ n:'Procerad', aka:['Ceramide Precursor'], cat:'Barrier lipid', ev:'limited', com:0, irr:0,
+  does:'La Roche-Posay’s trademarked ceramide precursor, aimed at post-spot marks.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Mannose', aka:['Trehalose Sugar','Ethylene/Propylene/Styrene Copolymer','Trihydroxystearin','Silica Dimethyl Silylate Gel'], cat:'Texture', ev:'limited', com:0, irr:0,
+  does:'Sugars and structuring polymers that give a formula its body and feel.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} }
+
+,
+{ n:'Houttuynia Cordata Extract', aka:['Heartleaf Extract'], cat:'Soothing', ev:'limited', com:0, irr:0,
+  does:'A calming Korean botanical used at very high percentages in toners for redness and irritation.',
+  more:'Anti-inflammatory in lab work and well tolerated in practice. Human trial data is thin, but it is one of the safer things to put on angry skin.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Propolis Extract', aka:['Bee Propolis','Mel'], cat:'Soothing', ev:'limited', com:0, irr:1, f:['sensitiser'],
+  does:'A resin bees make to seal the hive. Antibacterial and soothing — and a recognised allergen.',
+  more:'Popular in Korean glow serums and genuinely calming for many people. If you react to bee products or have a pollen allergy, patch test first.',
+  v:{acne:1, fungal:0, rosacea:1, eczema:0, sensitive:-1, preg:1} },
+
+{ n:'Isocetyl Stearate', aka:['Isostearyl Isostearate','Isopropyl Isostearate '], cat:'Emollient', ev:'moderate', com:4, irr:0, f:['clog','fungal'],
+  does:'A rich ester with a high comedogenic rating. Worth noticing in a leave-on product.',
+  v:{acne:-2, fungal:-2, rosacea:0, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Carrageenan', aka:['Tamarindus Indica Seed Gum','Sclerotium Gum ','Agar '], cat:'Texture', ev:'limited', com:0, irr:0,
+  does:'Seaweed and seed gums used to thicken. Inert on skin.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Cocamide MEA', aka:['Glycol Distearate','Cocamide DEA'], cat:'Surfactant', ev:'moderate', com:0, irr:1,
+  does:'Foam boosters and pearlising agents used in shampoos and body washes.',
+  v:{acne:0, fungal:1, rosacea:0, eczema:0, sensitive:0, preg:1} },
+
+{ n:'Rosa Damascena Flower Water', aka:['Centaurea Cyanus Flower Water','Aloe Barbadensis Leaf Water','Rose Water','Hamamelis Water'], cat:'Extract', ev:'limited', com:0, irr:1,
+  does:'Botanical waters used as a nicer-sounding base than plain water. Can carry trace fragrance compounds.',
+  v:{acne:1, fungal:1, rosacea:0, eczema:0, sensitive:0, preg:1} },
+
+{ n:'Rubus Idaeus Fruit Extract', aka:['Opuntia Ficus-Indica Extract','Solanum Lycopersicum Fruit Extract','Citrus Grandis Extract','Oryza Sativa Extract','Betula Platyphylla Japonica Juice'], cat:'Extract', ev:'limited', com:0, irr:0,
+  does:'Fruit and plant extracts included for antioxidant claims and label appeal. Rarely decisive either way.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Hydroxypropyl Cyclodextrin', aka:['Cyclodextrin','Ethylene/Propylene/Styrene Copolymer '], cat:'Texture', ev:'limited', com:0, irr:0,
+  does:'A molecular cage that holds an irritating active and releases it slowly, reducing sting.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} }
+
 ];
 
 /* Layering conflicts — checked across a scanned label or a saved routine. */

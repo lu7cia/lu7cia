@@ -20,6 +20,7 @@ const page = [
   '<style>\n' + read('assets/styles.css') + '\n</style>',
   body.trim(),
   '<script>\n' + read('assets/data.js') + '\n</script>',
+  '<script>\n' + read('assets/products.js') + '\n</script>',
   '<script>\n' + read('assets/app.js') + '\n</script>'
 ].join('\n');
 

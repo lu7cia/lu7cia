@@ -21,31 +21,36 @@
 
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Ingredient register</p>
+    <p class="eyebrow">Products · ingredients · labels</p>
     <h1>What is actually <em>in</em> that bottle.</h1>
-    <p>Type one ingredient, or paste the whole INCI list off the back of the packaging. You get what each thing does, what it is good for, and whether it suits your skin specifically — not a scare score.</p>
+    <p>Search a product and it pulls up the formula. Search a single ingredient and it tells you what that thing actually does. Or paste the INCI list straight off the packaging. Either way you get what suits your skin specifically — not a scare score.</p>
 
     <div class="terminal">
       <div class="terminal-bar">
         <span class="led" aria-hidden="true"></span>
-        <span id="modeLabel">Search</span>
+        <div class="tabs" role="tablist" aria-label="What are you looking up?">
+          <button class="tab" type="button" role="tab" data-tab="product" aria-selected="true">Product</button>
+          <button class="tab" type="button" role="tab" data-tab="ingredient" aria-selected="false">Ingredient</button>
+          <button class="tab" type="button" role="tab" data-tab="label" aria-selected="false">Whole label</button>
+        </div>
         <span class="count" id="statusLine">Ready</span>
       </div>
       <div class="field">
-        <label for="q">Ingredient name or full ingredient list</label>
+        <label for="q">Product, ingredient, or a full ingredient list</label>
         <textarea id="q" rows="1" spellcheck="false" autocomplete="off"
-          placeholder="niacinamide&#10;&#10;…or paste: Aqua, Glycerin, Isopropyl Myristate, Dimethicone, Parfum, Tocopherol"></textarea>
+          placeholder="cerave foaming cleanser"></textarea>
         <div class="field-actions">
-          <button class="btn btn-primary" id="readBtn" type="button">Read label</button>
+          <button class="btn btn-primary" id="readBtn" type="button">Look up</button>
           <button class="btn btn-ghost" id="clearBtn" type="button">Clear</button>
         </div>
       </div>
       <div class="hints">
         <span>Try</span>
-        <button class="hint" type="button" data-demo="salicylic acid">salicylic acid</button>
-        <button class="hint" type="button" data-demo="isopropyl myristate">isopropyl myristate</button>
-        <button class="hint" type="button" data-demo="niacinamide">niacinamide</button>
-        <button class="hint" type="button" data-demo="Aqua, Glycerin, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Niacinamide, Isopropyl Myristate, Dimethicone, Tocopherol, Parfum, Limonene, Phenoxyethanol">a real moisturiser label</button>
+        <button class="hint" type="button" data-demo="cerave" data-tab="product">cerave</button>
+        <button class="hint" type="button" data-demo="sunscreen" data-tab="product">sunscreen</button>
+        <button class="hint" type="button" data-demo="the ordinary" data-tab="product">the ordinary</button>
+        <button class="hint" type="button" data-demo="salicylic acid" data-tab="ingredient">salicylic acid</button>
+        <button class="hint" type="button" data-demo="Aqua, Glycerin, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Niacinamide, Isopropyl Myristate, Dimethicone, Tocopherol, Parfum, Limonene, Phenoxyethanol" data-tab="label">paste a label</button>
       </div>
     </div>
   </div>
@@ -82,6 +87,14 @@
         <p>“Well-evidenced” marks ingredients with human clinical trial support, not just lab or marketing data.</p>
       </div>
       <div>
+        <h3>Where product formulas come from</h3>
+        <p>Product formulas are reference copies kept on file here — reconstructed from published
+        ingredient lists, not read live from a database and not read off your bottle.</p>
+        <p>Brands reformulate, and the same product differs between regions. Treat a product result as
+        a strong starting point, then paste the list from your own packaging to be certain — every
+        product page has a button that does exactly that.</p>
+      </div>
+      <div>
         <h3>What comedogenic ratings actually are</h3>
         <p>The 0–5 scale comes largely from mid-century tests on rabbit ears, at concentrations far above what any product contains. A high rating is a reason to watch an ingredient, not proof it will break you out.</p>
         <p>How much is in the formula, what it is mixed with, and how long it sits on your skin all matter more than any single number.</p>
@@ -103,6 +116,7 @@
 </aside>
 
 <script src="assets/data.js"></script>
+<script src="assets/products.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

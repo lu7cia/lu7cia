@@ -3,13 +3,17 @@
 A skincare and makeup ingredient lookup that answers the question a bottle never does:
 **what is this, and is it a problem for *my* skin?**
 
-Type a single ingredient, or paste the whole INCI list off the back of the packaging.
-Every ingredient comes back with what it does in plain English, what it is good for, and
-a verdict per skin concern — including the ones that actively help, not just the ones to avoid.
+Search a product and it pulls up the formula. Search a single ingredient and it tells you what
+that thing actually does. Or paste the INCI list straight off the packaging. Every ingredient
+comes back with a verdict per skin concern — including the ones that actively help, not just
+the ones to avoid.
 
 ## What it does
 
-- **Search** 146 ingredients by INCI name, common name (`BHA`, `Vitamin C`, `Cica`), category, or what they do.
+- **Look up a product.** 70 real products on the shelf — cleansers, serums, moisturisers,
+  sunscreens and makeup. Pick one and its formula runs straight through the analysis, with a
+  headline like *"1 ingredient to avoid for acne-prone + fungal acne"*.
+- **Search** 222 ingredients by INCI name, common name (`BHA`, `Vitamin C`, `Cica`), category, or what they do.
 - **Read a whole label.** Paste a comma-separated ingredient list and get a ranked report:
   how many to avoid, how many to watch, how many are fine, and what the site didn't recognise.
 - **Set a skin profile.** Acne-prone, fungal acne, rosacea, eczema/barrier, sensitive, pregnancy.
@@ -37,11 +41,12 @@ allergen still shows up as one.
 ## Structure
 
 ```
-index.html          markup
-assets/styles.css   the visual system
-assets/data.js      the ingredient register — the substance of the project
-assets/app.js       search, label parsing, verdicts, conflicts, UI
-build.js            inlines everything into dist/index.html
+index.html            markup
+assets/styles.css     the visual system
+assets/data.js        the ingredient register — the substance of the project
+assets/products.js    the product shelf — reference formulas
+assets/app.js         search, label parsing, verdicts, conflicts, UI
+build.js              inlines everything into dist/index.html
 ```
 
 Static site, no build step and no dependencies required to run it. Open `index.html`, or serve
@@ -64,6 +69,35 @@ Each entry in `assets/data.js` looks like this:
 `v` runs from `2` (helps) to `-2` (avoid); a concern left out defaults to `0`. `com` is the 0–5
 comedogenic rating, `irr` is 0–3 irritation potential, `f` is a list of flag keys defined at the
 top of the file, and `note` overrides the generic wording for a specific concern.
+
+## Editing the shelf
+
+Each product in `assets/products.js` is a brand, a name, a category, optional search keywords,
+and the ingredient list as a plain INCI string:
+
+```js
+{ b:'CeraVe', n:'Foaming Facial Cleanser', c:'Cleanser', k:['normal to oily'],
+  ing:'Aqua, Cocamidopropyl Hydroxysultaine, Glycerin, …' }
+```
+
+Nothing else is needed — the `ing` string is parsed and resolved against the register at load.
+Every ingredient in the shipped catalogue resolves to a register entry; `node` the coverage of a
+new product by loading the page and checking its "not in register" tally reads zero.
+
+## A note on product formulas
+
+The shelf is a bundled reference, not a live database. There is no product API behind this site:
+formulas are reconstructed from published ingredient lists, and published artifacts cannot make
+external requests anyway. That has consequences worth being straight about:
+
+- A product result reflects the formula **on file**, not the bottle in your hand.
+- Brands reformulate, and the same product name often has different formulas by region.
+- Absence of a flag is not proof of absence — if an ingredient is missing from the stored list,
+  the analysis cannot flag it.
+
+So every product page carries the caveat and a **Paste my own label** button that drops the stored
+list into the scanner for you to correct against your own packaging. The pasted-label path is the
+ground truth; the shelf is the shortcut.
 
 ## Where the ratings come from
 

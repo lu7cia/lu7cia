@@ -105,6 +105,16 @@ a{color:var(--volt);text-underline-offset:3px}
 .terminal-bar .led{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);flex:none}
 .terminal-bar .count{margin-left:auto;color:var(--muted);letter-spacing:.1em}
 
+.tabs{display:flex;gap:1px;background:var(--line-soft)}
+.tab{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:.35rem .8rem;border:0;background:var(--panel);color:var(--dim);cursor:pointer;
+  transition:color .15s,background .15s;
+}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{background:var(--volt);color:#04222A;font-weight:600}
+@media (max-width:560px){ .tab{padding:.35rem .55rem;letter-spacing:.08em} .terminal-bar .count{display:none} }
+
 .field{display:flex;align-items:stretch;flex-wrap:wrap}
 .field label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #q{
@@ -206,6 +216,36 @@ main{padding-bottom:5rem}
 .strip .cell.v-2 .bar{background:var(--bad);box-shadow:0 0 8px rgba(255,92,122,.6)}
 .strip .cell.on abbr{color:var(--volt)}
 .strip .cell.on::after{content:'';position:absolute;bottom:-.65rem;left:0;right:0;height:2px;background:var(--volt)}
+
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.prod{
+  background:var(--panel);padding:1.05rem 1.1rem 1rem;cursor:pointer;position:relative;
+  border:0;text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column;gap:.55rem;
+  transition:background .15s;
+}
+.prod:hover{background:var(--panel-2)}
+.prod::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--dim)}
+.prod.r2::before{background:var(--bad);box-shadow:0 0 16px rgba(255,92,122,.5)}
+.prod.r1::before{background:var(--warn)}
+.prod.r0::before{background:var(--ok)}
+.prod .brand{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--volt)}
+.prod h3{font-family:var(--body);font-weight:600;font-size:1rem;line-height:1.35;letter-spacing:-.01em}
+.prod .kind{font-family:var(--mono);font-size:.66rem;color:var(--dim);letter-spacing:.04em}
+.prod .split{display:flex;gap:.3rem;margin-top:auto;padding-top:.55rem;border-top:1px solid var(--line-soft)}
+.seg{font-family:var(--mono);font-size:.63rem;padding:.16rem .4rem;border:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+.seg.bad{color:var(--bad);border-color:rgba(255,92,122,.4);background:var(--bad-bg)}
+.seg.warn{color:var(--warn);border-color:rgba(255,194,77,.4);background:var(--warn-bg)}
+.seg.ok{color:var(--ok);border-color:rgba(75,224,160,.35)}
+
+.dossier{border:1px solid var(--line);background:var(--panel-2);padding:1.3rem 1.3rem 1.2rem;display:flex;flex-direction:column;gap:.9rem}
+.dossier .brand{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--volt)}
+.dossier h2{font-family:var(--body);font-weight:600;font-size:clamp(1.25rem,3.2vw,1.7rem);letter-spacing:-.015em;line-height:1.25}
+.dossier .kind{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.04em}
+.provenance{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;padding:.75rem .9rem;border:1px dashed var(--line);background:rgba(255,194,77,.05)}
+.provenance p{margin:0;flex:1 1 22rem;font-size:.8rem;color:var(--muted);line-height:1.55}
+.provenance b{color:var(--warn);font-weight:600}
+.backlink{background:none;border:0;color:var(--volt);font:inherit;font-size:.8rem;cursor:pointer;padding:0;text-align:left;align-self:flex-start}
+.backlink:hover{text-decoration:underline}
 
 /* ——— scanner report ——— */
 .report{border:1px solid var(--line);background:var(--panel);margin-top:1.2rem}
@@ -309,31 +349,36 @@ main{padding-bottom:5rem}
 
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Ingredient register</p>
+    <p class="eyebrow">Products · ingredients · labels</p>
     <h1>What is actually <em>in</em> that bottle.</h1>
-    <p>Type one ingredient, or paste the whole INCI list off the back of the packaging. You get what each thing does, what it is good for, and whether it suits your skin specifically — not a scare score.</p>
+    <p>Search a product and it pulls up the formula. Search a single ingredient and it tells you what that thing actually does. Or paste the INCI list straight off the packaging. Either way you get what suits your skin specifically — not a scare score.</p>
 
     <div class="terminal">
       <div class="terminal-bar">
         <span class="led" aria-hidden="true"></span>
-        <span id="modeLabel">Search</span>
+        <div class="tabs" role="tablist" aria-label="What are you looking up?">
+          <button class="tab" type="button" role="tab" data-tab="product" aria-selected="true">Product</button>
+          <button class="tab" type="button" role="tab" data-tab="ingredient" aria-selected="false">Ingredient</button>
+          <button class="tab" type="button" role="tab" data-tab="label" aria-selected="false">Whole label</button>
+        </div>
         <span class="count" id="statusLine">Ready</span>
       </div>
       <div class="field">
-        <label for="q">Ingredient name or full ingredient list</label>
+        <label for="q">Product, ingredient, or a full ingredient list</label>
         <textarea id="q" rows="1" spellcheck="false" autocomplete="off"
-          placeholder="niacinamide&#10;&#10;…or paste: Aqua, Glycerin, Isopropyl Myristate, Dimethicone, Parfum, Tocopherol"></textarea>
+          placeholder="cerave foaming cleanser"></textarea>
         <div class="field-actions">
-          <button class="btn btn-primary" id="readBtn" type="button">Read label</button>
+          <button class="btn btn-primary" id="readBtn" type="button">Look up</button>
           <button class="btn btn-ghost" id="clearBtn" type="button">Clear</button>
         </div>
       </div>
       <div class="hints">
         <span>Try</span>
-        <button class="hint" type="button" data-demo="salicylic acid">salicylic acid</button>
-        <button class="hint" type="button" data-demo="isopropyl myristate">isopropyl myristate</button>
-        <button class="hint" type="button" data-demo="niacinamide">niacinamide</button>
-        <button class="hint" type="button" data-demo="Aqua, Glycerin, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Niacinamide, Isopropyl Myristate, Dimethicone, Tocopherol, Parfum, Limonene, Phenoxyethanol">a real moisturiser label</button>
+        <button class="hint" type="button" data-demo="cerave" data-tab="product">cerave</button>
+        <button class="hint" type="button" data-demo="sunscreen" data-tab="product">sunscreen</button>
+        <button class="hint" type="button" data-demo="the ordinary" data-tab="product">the ordinary</button>
+        <button class="hint" type="button" data-demo="salicylic acid" data-tab="ingredient">salicylic acid</button>
+        <button class="hint" type="button" data-demo="Aqua, Glycerin, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Niacinamide, Isopropyl Myristate, Dimethicone, Tocopherol, Parfum, Limonene, Phenoxyethanol" data-tab="label">paste a label</button>
       </div>
     </div>
   </div>
@@ -368,6 +413,14 @@ main{padding-bottom:5rem}
         <h3>Where the ratings come from</h3>
         <p>Verdicts combine published comedogenicity data, dermatology guidance for acne, rosacea and atopic dermatitis, EU fragrance-allergen labelling, and the malassezia feeding profile that underlies fungal acne.</p>
         <p>“Well-evidenced” marks ingredients with human clinical trial support, not just lab or marketing data.</p>
+      </div>
+      <div>
+        <h3>Where product formulas come from</h3>
+        <p>Product formulas are reference copies kept on file here — reconstructed from published
+        ingredient lists, not read live from a database and not read off your bottle.</p>
+        <p>Brands reformulate, and the same product differs between regions. Treat a product result as
+        a strong starting point, then paste the list from your own packaging to be certain — every
+        product page has a button that does exactly that.</p>
       </div>
       <div>
         <h3>What comedogenic ratings actually are</h3>
@@ -551,7 +604,7 @@ window.INGREDIENTS = [
   more:'1% over the counter in many countries, 2% by prescription. Used as a short-contact wash. If your "acne" is itchy, uniform and clustered on the forehead, chest or back, this is the test that settles it.',
   v:{acne:0, fungal:2, rosacea:1, eczema:0, sensitive:0, preg:0} },
 
-{ n:'Tea Tree Oil', aka:['Melaleuca Alternifolia Leaf Oil'], cat:'Essential oil', ev:'moderate', com:0, irr:2, f:['eo','sensitiser'],
+{ n:'Tea Tree Oil', aka:['Melaleuca Alternifolia Leaf Oil','Tea Tree Leaf Oil'], cat:'Essential oil', ev:'moderate', com:0, irr:2, f:['eo','sensitiser'],
   does:'A genuinely antibacterial essential oil — and a genuinely common cause of allergic reactions.',
   more:'5% tea tree oil beats placebo for mild acne, though more slowly than benzoyl peroxide. The catch is that oxidised tea tree oil is one of the most frequent causes of allergic contact dermatitis in cosmetics. Never apply it neat.',
   v:{acne:0, fungal:-1, rosacea:-1, eczema:-2, sensitive:-2, preg:-1},
@@ -954,7 +1007,7 @@ window.INGREDIENTS = [
   more:'Must be declared as a fragrance allergen in the EU, which is why it looks alarming on a label. At preservative levels it is fine for most people.',
   v:{acne:1, fungal:1, rosacea:0, eczema:0, sensitive:-1, preg:1} },
 
-{ n:'Disodium EDTA', aka:['Tetrasodium EDTA'], cat:'Chelator', ev:'strong', com:0, irr:0,
+{ n:'Disodium EDTA', aka:['Tetrasodium EDTA','Edetate Disodium','EDTA-2Na'], cat:'Chelator', ev:'strong', com:0, irr:0,
   does:'Grabs onto trace metals so the preservative can do its job and the formula stays stable.',
   v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
 
@@ -1099,7 +1152,7 @@ window.INGREDIENTS = [
   does:'A fermented sugar thickener. Inert and universally tolerated.',
   v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
 
-{ n:'Water', aka:['Aqua','Eau'], cat:'Solvent', ev:'strong', com:0, irr:0,
+{ n:'Water', aka:['Aqua','Eau','Purified Water','Aqua/Water/Eau'], cat:'Solvent', ev:'strong', com:0, irr:0,
   does:'The base of most products. First on the list simply means it is mostly water.',
   v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
 
@@ -1144,6 +1197,326 @@ window.INGREDIENTS = [
   does:'Adjusts a formula to the right pH. Fully neutralised in the finished product.',
   more:'Alarming as a raw material, inert once it has done its job. Its presence usually means someone bothered to control pH properly.',
   v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} }
+,
+/* ——— FORMULATION WORKHORSES ————————————————————————————————
+   The ingredients that fill out a real INCI list. Mostly inert, but a
+   label read is only honest if it can name them instead of shrugging. */
+{ n:'Cocamidopropyl Hydroxysultaine', aka:[], cat:'Surfactant', ev:'moderate', com:0, irr:0,
+  does:'A very mild foaming agent, gentler than the betaine it is related to.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Sodium Lauroyl Sarcosinate', aka:['Sodium Cocoyl Sarcosinate'], cat:'Surfactant', ev:'moderate', com:0, irr:0,
+  does:'A soft, low-stripping cleanser that foams without the tight after-feel of sulfates.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Sodium Methyl Cocoyl Taurate', aka:['Sodium Cocoyl Glutamate','Sodium Lauroyl Glutamate'], cat:'Surfactant', ev:'moderate', com:0, irr:0,
+  does:'An amino-acid-derived cleanser used in the gentler end of face washes.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Caprylyl Glycol', aka:['1,2-Hexanediol','Hexanediol'], cat:'Preservative booster', ev:'moderate', com:0, irr:0,
+  does:'A hydrating glycol that also makes the real preservative work harder, so less of it is needed.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Ethylhexylglycerin', aka:[], cat:'Preservative booster', ev:'moderate', com:0, irr:0,
+  does:'A skin-conditioning preservative booster, almost always paired with phenoxyethanol.',
+  more:'Very occasionally an irritant in leave-on products, but reactions are rare.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:0, preg:1} },
+
+{ n:'Chlorphenesin', aka:[], cat:'Preservative', ev:'moderate', com:0, irr:0,
+  does:'A mild preservative used alongside others to cover a wider range of microbes.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Sodium Dehydroacetate', aka:['Dehydroacetic Acid'], cat:'Preservative', ev:'moderate', com:0, irr:0,
+  does:'A gentle preservative common in products marketed as paraben-free.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Hydroxyacetophenone', aka:[], cat:'Preservative booster', ev:'limited', com:0, irr:0,
+  does:'An antioxidant that helps preserve a formula without being a preservative itself.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Glyceryl Stearate', aka:['Glyceryl Stearate SE'], cat:'Emulsifier', ev:'moderate', com:1, irr:0, f:['fungal'],
+  does:'Holds oil and water together and leaves skin feeling soft. In almost every cream you own.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'PEG-100 Stearate', aka:[], cat:'Emulsifier', ev:'moderate', com:0, irr:0, f:['fungal'],
+  does:'The partner emulsifier to glyceryl stearate. Inert, and everywhere.',
+  more:'PEGs carry a reputation for penetration enhancement that does not hold up at cosmetic use levels.',
+  v:{acne:1, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Ceteareth-20', aka:['Ceteareth-6','Steareth-20','Steareth-21'], cat:'Emulsifier', ev:'moderate', com:0, irr:1,
+  does:'A synthetic emulsifier that keeps a lotion from splitting.',
+  v:{acne:0, fungal:1, rosacea:0, eczema:0, sensitive:0, preg:1} },
+
+{ n:'Cetearyl Glucoside', aka:['Sorbitan Olivate','Cetearyl Olivate'], cat:'Emulsifier', ev:'limited', com:1, irr:0, f:['fungal'],
+  does:'A plant-derived emulsifier used in gentler and natural-positioned creams.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Stearic Acid', aka:['Palmitic Acid','Myristic Acid'], cat:'Fatty acid', ev:'moderate', com:2, irr:0, f:['fungal'],
+  does:'A waxy fatty acid that thickens creams and gives them their opaque, rich texture.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Behentrimonium Methosulfate', aka:[], cat:'Emulsifier', ev:'limited', com:0, irr:0,
+  does:'A soft conditioning emulsifier. Despite the name it is not a sulfate detergent.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Isohexadecane', aka:['Isododecane','Hydrogenated Polyisobutene','Polyisobutene'], cat:'Emollient', ev:'limited', com:0, irr:0,
+  does:'A light synthetic hydrocarbon that spreads easily and does not feed yeast.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Dicaprylyl Carbonate', aka:['Coco-Caprylate/Caprate','Cetyl Ethylhexanoate','Neopentyl Glycol Diheptanoate'], cat:'Emollient', ev:'limited', com:1, irr:0, f:['fungal'],
+  does:'A dry-feeling ester used to make sunscreens and lotions less greasy.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Octyldodecanol', aka:[], cat:'Emollient', ev:'limited', com:2, irr:0, f:['fungal'],
+  does:'A fatty alcohol that softens and helps dissolve sunscreen filters.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Diisostearyl Malate', aka:[], cat:'Emollient', ev:'limited', com:3, irr:0, f:['clog','fungal'],
+  does:'A glossy, cushiony ester that gives lipstick and gloss their shine. Moderately pore-clogging.',
+  v:{acne:-1, fungal:-2, rosacea:0, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Ammonium Acryloyldimethyltaurate/VP Copolymer', aka:['Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer','Sodium Polyacrylate'], cat:'Texture', ev:'limited', com:0, irr:0,
+  does:'A synthetic gelling polymer that gives serums their slip and body.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Dimethicone Crosspolymer', aka:['Polysilicone-11','Polymethylsilsesquioxane','Phenyl Trimethicone'], cat:'Silicone', ev:'moderate', com:0, irr:0,
+  does:'Silicone elastomers that blur pores and give primers their velvety slip.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Lauryl PEG-9 Polydimethylsiloxyethyl Dimethicone', aka:['Cetyl PEG/PPG-10/1 Dimethicone','PEG-10 Dimethicone'], cat:'Emulsifier', ev:'limited', com:0, irr:0,
+  does:'A silicone emulsifier that keeps water-in-silicone foundations and sunscreens stable.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Nylon-12', aka:['Methyl Methacrylate Crosspolymer','Boron Nitride','Synthetic Fluorphlogopite'], cat:'Texture', ev:'limited', com:0, irr:0,
+  does:'Soft synthetic powders that soften focus, absorb oil and stop makeup looking flat.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:0, sensitive:1, preg:1} },
+
+{ n:'Aluminum Starch Octenylsuccinate', aka:['Zinc Stearate','Magnesium Stearate'], cat:'Absorbent', ev:'limited', com:1, irr:0,
+  does:'Starch and mineral powders that mattify and help powder makeup cling.',
+  v:{acne:0, fungal:0, rosacea:1, eczema:0, sensitive:1, preg:1} },
+
+{ n:'Adenosine', aka:[], cat:'Peptide', ev:'moderate', com:0, irr:0,
+  does:'A cell-signalling molecule with approved anti-wrinkle claims in Korea. Gentle and stable.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Arginine', aka:['Glycine','Serine','Amino Acids'], cat:'Humectant', ev:'limited', com:0, irr:0,
+  does:'Amino acids used to hydrate and to neutralise acidic formulas.',
+  v:{acne:1, fungal:0, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Dipotassium Glycyrrhizate', aka:['Glycyrrhizic Acid'], cat:'Soothing', ev:'moderate', com:0, irr:0,
+  does:'The water-soluble calming fraction of licorice root. Quietly excellent for redness.',
+  v:{acne:1, fungal:1, rosacea:2, eczema:2, sensitive:2, preg:1} },
+
+{ n:'Tromethamine', aka:['TEA','Aminomethyl Propanol','Sodium Citrate'], cat:'pH adjuster', ev:'moderate', com:0, irr:0,
+  does:'Neutralises an acidic formula to a pH your skin can tolerate.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Ethylhexyl Salicylate', aka:['Octisalate'], cat:'UV filter', ev:'strong', com:0, irr:0,
+  does:'A mild UVB filter that also dissolves the other filters in a chemical sunscreen.',
+  v:{acne:1, fungal:1, rosacea:0, eczema:0, sensitive:0, preg:0} },
+
+{ n:'Ethylhexyl Triazone', aka:['Uvinul T 150','Diethylhexyl Butamido Triazone'], cat:'UV filter', ev:'strong', com:0, irr:0,
+  does:'A very efficient, very photostable UVB filter used across Europe and Asia.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Diethylamino Hydroxybenzoyl Hexyl Benzoate', aka:['Uvinul A Plus'], cat:'UV filter', ev:'strong', com:0, irr:0,
+  does:'A modern, stable UVA filter — the reason many Asian and European sunscreens feel weightless.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Drometrizole Trisiloxane', aka:['Mexoryl XL','Terephthalylidene Dicamphor Sulfonic Acid','Mexoryl SX'], cat:'UV filter', ev:'strong', com:0, irr:0,
+  does:'Photostable broad-spectrum filters developed by L’Oréal, strong in the long-UVA range.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Butylene Glycol Dicaprylate/Dicaprate', aka:[], cat:'Emollient', ev:'limited', com:1, irr:0, f:['fungal'],
+  does:'A light ester blend used to thin heavy textures.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Hydrogenated Lecithin', aka:['Lecithin'], cat:'Emulsifier', ev:'moderate', com:0, irr:0, f:['fungal'],
+  does:'A phospholipid emulsifier that doubles as a barrier lipid.',
+  v:{acne:0, fungal:-1, rosacea:1, eczema:2, sensitive:1, preg:1} },
+
+{ n:'Sodium Citrate', aka:['Sodium Gluconate'], cat:'Chelator', ev:'moderate', com:0, irr:0,
+  does:'Buffers pH and mops up trace metals so the formula stays stable.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Hydroxyethylcellulose', aka:['Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer','Sclerotium Gum'], cat:'Texture', ev:'moderate', com:0, irr:0,
+  does:'Thickeners that give gels and essences their body. Inert.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} }
+,
+/* ——— MINOR & INERT ————————————————————————————————————————
+   Low-drama entries so a real label reads as understood rather than
+   half-unknown. Several are esters, which matters for fungal acne. */
+{ n:'Isononyl Isononanoate', aka:['Isodecyl Neopentanoate','Isopropyl Lauroyl Sarcosinate'], cat:'Emollient', ev:'limited', com:2, irr:0, f:['fungal'],
+  does:'A dry-touch ester that stops sunscreens and foundations feeling greasy.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Dibutyl Adipate', aka:['Diisopropyl Sebacate','Diisopropyl Adipate'], cat:'Emollient', ev:'limited', com:1, irr:0, f:['fungal'],
+  does:'A thin ester that dissolves sunscreen filters so they spread evenly.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Butyloctyl Salicylate', aka:[], cat:'Emollient', ev:'limited', com:1, irr:0, f:['fungal'],
+  does:'A salicylate ester that boosts UV filters and adds shine. Not an exfoliant.',
+  more:'Despite the salicylate name it does nothing for blackheads — it is a solvent, not salicylic acid.',
+  v:{acne:0, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Dimethyl Isosorbide', aka:['Ethoxydiglycol','Pentylene Glycol','Methylpropanediol','Hexylene Glycol'], cat:'Solvent', ev:'moderate', com:0, irr:0,
+  does:'Penetration-enhancing solvents that dissolve stubborn actives and carry them in.',
+  more:'They make an active work harder, which is a benefit and, on reactive skin, occasionally the reason a product stings.',
+  v:{acne:1, fungal:1, rosacea:0, eczema:0, sensitive:0, preg:1} },
+
+{ n:'Sodium Lauroyl Lactylate', aka:['Sodium Stearoyl Lactylate','Polyglyceryl-3 Diisostearate'], cat:'Emulsifier', ev:'limited', com:0, irr:0, f:['fungal'],
+  does:'A mild emulsifier derived from lactic acid and fatty acids.',
+  v:{acne:0, fungal:-1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Isoceteth-20', aka:['Laureth-23','Laureth-7','Polyquaternium-10','Polyquaternium-7'], cat:'Emulsifier', ev:'limited', com:0, irr:0,
+  does:'Solubilisers and conditioning polymers that keep a formula clear and even.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:0, preg:1} },
+
+{ n:'Trisodium Ethylenediamine Disuccinate', aka:['Trisodium EDTA','Sodium Phytate'], cat:'Chelator', ev:'moderate', com:0, irr:0,
+  does:'A biodegradable stand-in for EDTA. Binds trace metals so the formula keeps.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'BHT', aka:['Butylated Hydroxytoluene','BHA (Butylated Hydroxyanisole)'], cat:'Antioxidant', ev:'moderate', com:0, irr:0,
+  does:'A synthetic antioxidant that stops the oils in a product going rancid.',
+  more:'Not to be confused with BHA the exfoliant — completely different thing, unfortunate abbreviation.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Dimethiconol', aka:['Cyclohexasiloxane','Caprylyl Methicone','Methicone'], cat:'Silicone', ev:'moderate', com:0, irr:0,
+  does:'Silicones that add slip and a soft, smoothed finish.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Triethoxycaprylylsilane', aka:['Aluminum Hydroxide','Disteardimonium Hectorite'], cat:'Texture', ev:'limited', com:0, irr:0,
+  does:'Coats mineral pigments and filters so they disperse instead of clumping.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Sodium Cocoamphoacetate', aka:['Coco-Betaine','Sodium Lauroyl Methyl Isethionate','Sodium Cocoyl Methyl Isethionate'], cat:'Surfactant', ev:'moderate', com:0, irr:0,
+  does:'Soft coconut-derived cleansers used to build a low-stripping face wash.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Zinc Gluconate', aka:['Zinc Sulfate'], cat:'Sebum control', ev:'limited', com:0, irr:0,
+  does:'A zinc salt used at low levels to nudge oil production down.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Octinoxate', aka:['Ethylhexyl Methoxycinnamate'], cat:'UV filter', ev:'strong', com:0, irr:1,
+  does:'A widely used UVB filter. Effective, but it degrades in sunlight fairly quickly.',
+  more:'Being phased out in some markets over reef and absorption concerns. Not a skin-safety problem for most people.',
+  v:{acne:0, fungal:1, rosacea:0, eczema:0, sensitive:-1, preg:-1} },
+
+{ n:'Acrylates/C10-30 Alkyl Acrylate Crosspolymer', aka:['Acrylates Crosspolymer','Polyacrylamide','Styrene/Acrylates Copolymer','C13-14 Isoparaffin'], cat:'Texture', ev:'moderate', com:0, irr:0,
+  does:'Gelling and film-forming polymers that hold a formula together.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Piroctone Olamine', aka:['Octopirox'], cat:'Antifungal', ev:'moderate', com:0, irr:0,
+  does:'An antifungal that targets malassezia, borrowed from anti-dandruff formulas.',
+  v:{acne:1, fungal:2, rosacea:1, eczema:1, sensitive:1, preg:0} },
+
+{ n:'Capryloyl Salicylic Acid', aka:['LHA'], cat:'Exfoliant', ev:'moderate', com:0, irr:1,
+  does:'A fattier, slower cousin of salicylic acid that exfoliates the very top layer evenly.',
+  v:{acne:2, fungal:1, rosacea:0, eczema:-1, sensitive:0, preg:0} },
+
+{ n:'4-Butylresorcinol', aka:['Resorcinol'], cat:'Brightener', ev:'moderate', com:0, irr:1,
+  does:'A strong tyrosinase blocker used for stubborn dark patches.',
+  v:{acne:0, fungal:1, rosacea:0, eczema:-1, sensitive:-1, preg:0} },
+
+{ n:'Ascorbyl Glucoside', aka:[], cat:'Antioxidant', ev:'limited', com:0, irr:0,
+  does:'A stable, gentle vitamin C derivative that converts slowly in the skin.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Caffeine', aka:[], cat:'Extract', ev:'limited', com:0, irr:0,
+  does:'A vasoconstrictor used for temporary de-puffing. Effects are short-lived.',
+  v:{acne:1, fungal:1, rosacea:0, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Magnesium Sulfate', aka:['Aluminum Stearates','Magnesium Myristate','Aluminum Starch'], cat:'Texture', ev:'limited', com:0, irr:0,
+  does:'Mineral salts used to stabilise emulsions and bind powders.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Cucumis Sativus Fruit Extract', aka:['Cucumber Extract','Viola Tricolor Extract','Rosmarinus Officinalis Leaf Extract','Camellia Oleifera Leaf Extract'], cat:'Extract', ev:'limited', com:0, irr:0,
+  does:'Botanical extracts included largely for marketing. Harmless, rarely decisive.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'PEG-6 Caprylic/Capric Glycerides', aka:['PEG-150 Pentaerythrityl Tetrastearate','PEG-40 Hydrogenated Castor Oil','Poloxamer 182','Sucrose Laurate','Sucrose Stearate'], cat:'Emulsifier', ev:'limited', com:0, irr:0, f:['fungal'],
+  does:'Solubilisers that let oils disperse into water. Inert on skin.',
+  v:{acne:1, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Mannitol', aka:['Xylitol','Rhamnose','Fructooligosaccharides','Sorbitol'], cat:'Humectant', ev:'limited', com:0, irr:0,
+  does:'Sugar alcohols that hold water and feed the skin’s own microbiome.',
+  v:{acne:1, fungal:0, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Cetrimonium Bromide', aka:['Cetrimonium Chloride','Iodopropynyl Butylcarbamate','Benzoic Acid','Ethyl Hexanediol'], cat:'Preservative', ev:'limited', com:0, irr:1,
+  does:'Antimicrobials and conditioning agents used at low levels to keep a product clean.',
+  v:{acne:1, fungal:1, rosacea:0, eczema:0, sensitive:0, preg:1} },
+
+{ n:'Cera Microcristallina', aka:['Ceresin','Paraffin','Microcrystalline Wax','Hydrolyzed Beeswax'], cat:'Occlusive', ev:'moderate', com:1, irr:0,
+  does:'Mineral waxes that give balms and ointments their structure and staying power.',
+  v:{acne:0, fungal:1, rosacea:1, eczema:2, sensitive:1, preg:1} },
+
+{ n:'Thioctic Acid', aka:['Alpha Lipoic Acid'], cat:'Antioxidant', ev:'limited', com:0, irr:1,
+  does:'A dual water- and oil-soluble antioxidant. Can tingle at higher levels.',
+  v:{acne:1, fungal:1, rosacea:0, eczema:0, sensitive:0, preg:0} },
+
+{ n:'Pantolactone', aka:['Sodium Ascorbyl Glucoside','Ahnfeltia Concinna Extract','Agar'], cat:'Humectant', ev:'limited', com:0, irr:0,
+  does:'Minor conditioning and gelling agents. No meaningful risk either way.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Calophyllum Inophyllum Seed Oil', aka:['Tamanu Oil','Persea Gratissima Oil','Avocado Oil','Carthamus Tinctorius Seed Oil','Safflower Oil','Sesamum Indicum Seed Oil','Decyl Oleate'], cat:'Oil', ev:'limited', com:2, irr:0, f:['fungal'],
+  does:'Heavier plant oils used to soften and seal. Fine on dry skin, risky on congested skin.',
+  v:{acne:-1, fungal:-2, rosacea:0, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Cannabis Sativa Seed Oil', aka:['Hemp Seed Oil'], cat:'Oil', ev:'limited', com:0, irr:0, f:['fungal'],
+  does:'A dry, linoleic-rich oil that sits well on oily skin. Contains no CBD.',
+  v:{acne:1, fungal:-2, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Coumarin', aka:['Hexyl Cinnamal','Benzyl Salicylate','Hydroxycitronellal','Amyl Cinnamal'], cat:'Fragrance', ev:'strong', com:0, irr:2, f:['fragrance','sensitiser'],
+  does:'More of the EU’s named fragrance allergens — declared because they cause reactions often enough to require it.',
+  v:{acne:0, fungal:1, rosacea:-2, eczema:-2, sensitive:-2, preg:0} },
+
+{ n:'Blue 1', aka:['CI 42090','Red 7 Lake','Red 6','CI 15850','Yellow 5','CI 19140'], cat:'Pigment', ev:'moderate', com:1, irr:0,
+  does:'Synthetic colourants. Cosmetically inert for most people; a few red lakes are linked to breakouts.',
+  v:{acne:0, fungal:1, rosacea:0, eczema:0, sensitive:0, preg:1} },
+
+{ n:'Procerad', aka:['Ceramide Precursor'], cat:'Barrier lipid', ev:'limited', com:0, irr:0,
+  does:'La Roche-Posay’s trademarked ceramide precursor, aimed at post-spot marks.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Mannose', aka:['Trehalose Sugar','Ethylene/Propylene/Styrene Copolymer','Trihydroxystearin','Silica Dimethyl Silylate Gel'], cat:'Texture', ev:'limited', com:0, irr:0,
+  does:'Sugars and structuring polymers that give a formula its body and feel.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} }
+
+,
+{ n:'Houttuynia Cordata Extract', aka:['Heartleaf Extract'], cat:'Soothing', ev:'limited', com:0, irr:0,
+  does:'A calming Korean botanical used at very high percentages in toners for redness and irritation.',
+  more:'Anti-inflammatory in lab work and well tolerated in practice. Human trial data is thin, but it is one of the safer things to put on angry skin.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Propolis Extract', aka:['Bee Propolis','Mel'], cat:'Soothing', ev:'limited', com:0, irr:1, f:['sensitiser'],
+  does:'A resin bees make to seal the hive. Antibacterial and soothing — and a recognised allergen.',
+  more:'Popular in Korean glow serums and genuinely calming for many people. If you react to bee products or have a pollen allergy, patch test first.',
+  v:{acne:1, fungal:0, rosacea:1, eczema:0, sensitive:-1, preg:1} },
+
+{ n:'Isocetyl Stearate', aka:['Isostearyl Isostearate','Isopropyl Isostearate '], cat:'Emollient', ev:'moderate', com:4, irr:0, f:['clog','fungal'],
+  does:'A rich ester with a high comedogenic rating. Worth noticing in a leave-on product.',
+  v:{acne:-2, fungal:-2, rosacea:0, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Carrageenan', aka:['Tamarindus Indica Seed Gum','Sclerotium Gum ','Agar '], cat:'Texture', ev:'limited', com:0, irr:0,
+  does:'Seaweed and seed gums used to thicken. Inert on skin.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Cocamide MEA', aka:['Glycol Distearate','Cocamide DEA'], cat:'Surfactant', ev:'moderate', com:0, irr:1,
+  does:'Foam boosters and pearlising agents used in shampoos and body washes.',
+  v:{acne:0, fungal:1, rosacea:0, eczema:0, sensitive:0, preg:1} },
+
+{ n:'Rosa Damascena Flower Water', aka:['Centaurea Cyanus Flower Water','Aloe Barbadensis Leaf Water','Rose Water','Hamamelis Water'], cat:'Extract', ev:'limited', com:0, irr:1,
+  does:'Botanical waters used as a nicer-sounding base than plain water. Can carry trace fragrance compounds.',
+  v:{acne:1, fungal:1, rosacea:0, eczema:0, sensitive:0, preg:1} },
+
+{ n:'Rubus Idaeus Fruit Extract', aka:['Opuntia Ficus-Indica Extract','Solanum Lycopersicum Fruit Extract','Citrus Grandis Extract','Oryza Sativa Extract','Betula Platyphylla Japonica Juice'], cat:'Extract', ev:'limited', com:0, irr:0,
+  does:'Fruit and plant extracts included for antioxidant claims and label appeal. Rarely decisive either way.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} },
+
+{ n:'Hydroxypropyl Cyclodextrin', aka:['Cyclodextrin','Ethylene/Propylene/Styrene Copolymer '], cat:'Texture', ev:'limited', com:0, irr:0,
+  does:'A molecular cage that holds an irritating active and releases it slowly, reducing sting.',
+  v:{acne:1, fungal:1, rosacea:1, eczema:1, sensitive:1, preg:1} }
+
 ];
 
 /* Layering conflicts — checked across a scanned label or a saved routine. */
@@ -1158,6 +1531,235 @@ window.CONFLICTS = [
     body:'Copper ions and ascorbic acid deactivate each other. Keep them in separate routines.' },
   { a:'niacinamide', b:'vitc_myth', sev:'myth', title:'Niacinamide + vitamin C is not a conflict',
     body:'This myth comes from 1960s research on unstabilised raw ingredients heated together. In real formulations at room temperature they are fine, and are often deliberately combined. Use them together.' }
+];
+
+</script>
+<script>
+/* THE LABEL READER — product shelf
+ *
+ * Reference formulas, reconstructed from published ingredient lists. They are
+ * NOT read live from a database and NOT read off your bottle. Cosmetic formulas
+ * are reformulated regularly and differ by region, so every product result in
+ * the UI carries that caveat and a one-click route to paste your own label.
+ *
+ * b = brand, n = product, c = category, k = extra search keywords, ing = INCI list.
+ */
+window.PRODUCTS = [
+
+/* ——— CLEANSERS ——————————————————————————————————————————— */
+{ b:'CeraVe', n:'Foaming Facial Cleanser', c:'Cleanser', k:['normal to oily'],
+  ing:'Aqua, Cocamidopropyl Hydroxysultaine, Glycerin, Sodium Lauroyl Sarcosinate, Niacinamide, PEG-150 Pentaerythrityl Tetrastearate, Propylene Glycol, Sodium Methyl Cocoyl Taurate, Sodium Chloride, Sodium Lauroyl Lactylate, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Methylparaben, Cholesterol, Phenoxyethanol, Disodium EDTA, Sodium Hydroxide, Propylparaben, Phytosphingosine, Xanthan Gum, Sodium Hyaluronate, Tocopherol' },
+
+{ b:'CeraVe', n:'Hydrating Facial Cleanser', c:'Cleanser', k:['normal to dry'],
+  ing:'Aqua, Glycerin, Behentrimonium Methosulfate, Cetearyl Alcohol, Phenoxyethanol, Cetyl Alcohol, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Dimethicone, Methylparaben, Propylparaben, Sodium Lauroyl Lactylate, Cholesterol, Sodium Hyaluronate, Disodium EDTA, Tocopherol, Phytosphingosine, Xanthan Gum' },
+
+{ b:'CeraVe', n:'SA Smoothing Cleanser', c:'Cleanser', k:['salicylic','bumpy skin','keratosis'],
+  ing:'Aqua, Glycerin, Sodium Lauroyl Sarcosinate, Cocamidopropyl Hydroxysultaine, Niacinamide, Salicylic Acid, Sodium Methyl Cocoyl Taurate, Sodium Chloride, Ceramide NP, Ceramide AP, Ceramide EOP, Hyaluronic Acid, Cholesterol, Phytosphingosine, Carbomer, Xanthan Gum, Disodium EDTA, Sodium Hydroxide, Phenoxyethanol, Ethylhexylglycerin' },
+
+{ b:'Cetaphil', n:'Gentle Skin Cleanser', c:'Cleanser', k:['sensitive'],
+  ing:'Aqua, Glycerin, Cetyl Alcohol, Panthenol, Niacinamide, Pantolactone, Disodium EDTA, Sodium Benzoate, Citric Acid, Butylene Glycol, Hydroxyacetophenone, Sodium Hydroxide, Cocamidopropyl Betaine, Sodium Cocoyl Isethionate' },
+
+{ b:'La Roche-Posay', n:'Toleriane Purifying Foaming Cleanser', c:'Cleanser', k:['toleriane','gel'],
+  ing:'Aqua, Sodium Cocoamphoacetate, Coco-Betaine, Glycerin, Sodium Chloride, Sodium Lauroyl Sarcosinate, Coco-Glucoside, Niacinamide, Sodium Benzoate, Citric Acid, Disodium EDTA, Caprylyl Glycol, Zinc Gluconate' },
+
+{ b:'La Roche-Posay', n:'Effaclar Medicated Gel Cleanser', c:'Cleanser', k:['acne wash','salicylic'],
+  ing:'Aqua, Salicylic Acid, Sodium Cocoamphoacetate, Glycerin, Coco-Betaine, Sodium Chloride, Sodium Lauroyl Sarcosinate, Coco-Glucoside, Sodium Benzoate, Citric Acid, Disodium EDTA, Zinc Gluconate, Caprylyl Glycol, Menthol, Parfum' },
+
+{ b:'PanOxyl', n:'Acne Foaming Wash 4% Benzoyl Peroxide', c:'Cleanser', k:['benzoyl peroxide','bp wash'],
+  ing:'Benzoyl Peroxide, Aqua, Cocamidopropyl Betaine, Sodium Cocoyl Isethionate, Glycerin, Sodium Lauroyl Sarcosinate, Sodium Chloride, Xanthan Gum, Citric Acid, Disodium EDTA' },
+
+{ b:'Vanicream', n:'Gentle Facial Cleanser', c:'Cleanser', k:['fragrance free','sensitive'],
+  ing:'Aqua, Glycerin, Coco-Glucoside, Cetearyl Alcohol, Sodium Cocoyl Isethionate, Propanediol, Glyceryl Stearate, Cetearyl Glucoside, Sodium Chloride, Caprylyl Glycol, Phenoxyethanol, Citric Acid, Sodium Citrate' },
+
+{ b:'Neutrogena', n:'Hydro Boost Hydrating Cleansing Gel', c:'Cleanser', k:['hydro boost'],
+  ing:'Aqua, Glycerin, Coco-Betaine, Sodium Cocoyl Glutamate, Sodium Methyl Cocoyl Taurate, Sodium Chloride, Sodium Hyaluronate, Polyquaternium-10, Citric Acid, Sodium Benzoate, Disodium EDTA, Parfum' },
+
+{ b:'COSRX', n:'Low pH Good Morning Gel Cleanser', c:'Cleanser', k:['low ph','korean'],
+  ing:'Aqua, Cocamidopropyl Betaine, Sodium Lauroyl Methyl Isethionate, Butylene Glycol, Glycerin, 1,2-Hexanediol, Sodium Methyl Cocoyl Taurate, Sodium Chloride, Tea Tree Leaf Oil, Saccharomyces Ferment Filtrate, Ethylhexylglycerin, Allantoin, Betaine Salicylate, Panthenol, Xanthan Gum, Citric Acid' },
+
+{ b:'The Ordinary', n:'Squalane Cleanser', c:'Cleanser', k:['balm','makeup remover'],
+  ing:'Aqua, Squalane, Coco-Caprylate/Caprate, Glycerin, Cetyl Alcohol, Sucrose Laurate, Sucrose Stearate, Isohexadecane, Aminomethyl Propanol, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Trisodium Ethylenediamine Disuccinate, Phenoxyethanol, Chlorphenesin' },
+
+{ b:'Bioderma', n:'Sensibio H2O Micellar Water', c:'Cleanser', k:['micellar','sensitive'],
+  ing:'Aqua, PEG-6 Caprylic/Capric Glycerides, Fructooligosaccharides, Mannitol, Xylitol, Rhamnose, Cucumis Sativus Fruit Extract, Propylene Glycol, Cetrimonium Bromide, Disodium EDTA' },
+
+{ b:'Nizoral', n:'Anti-Dandruff Shampoo 1%', c:'Treatment', k:['ketoconazole','fungal acne','malassezia'],
+  ing:'Ketoconazole, Aqua, Sodium Laureth Sulfate, Cocamide MEA, Glycol Distearate, Cocamidopropyl Betaine, Sodium Chloride, Sodium Cocoyl Isethionate, Polyquaternium-7, Parfum, Sodium Hydroxide, Butylated Hydroxytoluene' },
+
+/* ——— TREATMENTS & SERUMS ————————————————————————————————— */
+{ b:'The Ordinary', n:'Niacinamide 10% + Zinc 1%', c:'Serum', k:['oil control','pores'],
+  ing:'Aqua, Niacinamide, Pentylene Glycol, Zinc PCA, Dimethyl Isosorbide, Tamarindus Indica Seed Gum, Xanthan Gum, Isoceteth-20, Ethoxydiglycol, Phenoxyethanol, Chlorphenesin' },
+
+{ b:'The Ordinary', n:'Salicylic Acid 2% Solution', c:'Treatment', k:['bha','blackheads'],
+  ing:'Aqua, Salicylic Acid, Hydroxyethylcellulose, Polysorbate 20, Dimethyl Isosorbide, Trisodium Ethylenediamine Disuccinate, Citric Acid, Sodium Hydroxide, Hydroxypropyl Cyclodextrin, Panthenol, Isoceteth-20, Ethoxydiglycol, Phenoxyethanol, Chlorphenesin' },
+
+{ b:'The Ordinary', n:'Glycolic Acid 7% Exfoliating Toner', c:'Treatment', k:['aha','toner'],
+  ing:'Aqua, Glycolic Acid, Rosa Damascena Flower Water, Centaurea Cyanus Flower Water, Aloe Barbadensis Leaf Water, Propanediol, Glycerin, Triethanolamine, Aminomethyl Propanol, Panthenol, Sodium Hyaluronate, Allantoin, Hexylene Glycol, Polysorbate 20, Trisodium Ethylenediamine Disuccinate, Hexyl Cinnamal, Potassium Sorbate, Sodium Benzoate' },
+
+{ b:'The Ordinary', n:'Azelaic Acid Suspension 10%', c:'Treatment', k:['azelaic','redness','marks'],
+  ing:'Aqua, Isodecyl Neopentanoate, Dimethicone, Azelaic Acid, Dimethicone/Bis-Isobutyl PPG-20 Crosspolymer, Dimethyl Isosorbide, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Tocopherol, Polysilicone-11, Isohexadecane, Polysorbate 60, Trisodium Ethylenediamine Disuccinate, Ethylhexylglycerin, Triethoxycaprylylsilane, Phenoxyethanol, Chlorphenesin' },
+
+{ b:'The Ordinary', n:'Hyaluronic Acid 2% + B5', c:'Serum', k:['hydration','ha'],
+  ing:'Aqua, Sodium Hyaluronate, Pentylene Glycol, Propanediol, Sodium Hyaluronate Crosspolymer, Panthenol, Ahnfeltia Concinna Extract, Glycerin, Trisodium Ethylenediamine Disuccinate, Citric Acid, Isoceteth-20, Ethoxydiglycol, Phenoxyethanol, Chlorphenesin' },
+
+{ b:'The Ordinary', n:'Retinol 0.5% in Squalane', c:'Retinoid', k:['retinol','anti-aging'],
+  ing:'Squalane, Caprylic/Capric Triglyceride, Retinol, Jojoba Oil, Solanum Lycopersicum Fruit Extract, Simmondsia Chinensis Seed Oil, BHT' },
+
+{ b:'The Ordinary', n:'Granactive Retinoid 2% Emulsion', c:'Retinoid', k:['hpr','gentle retinoid'],
+  ing:'Aqua, Glycerin, Dimethyl Isosorbide, Hydroxypinacolone Retinoate, Retinol, Dimethicone, Sodium Hyaluronate, Simmondsia Chinensis Seed Oil, Squalane, Caprylic/Capric Triglyceride, Ethylhexyl Palmitate, Polysorbate 20, Carrageenan, Xanthan Gum, Phenoxyethanol, Chlorphenesin, BHT' },
+
+{ b:'The Ordinary', n:'Vitamin C Suspension 23% + HA Spheres 2%', c:'Serum', k:['vitamin c','brightening'],
+  ing:'Ascorbic Acid, Squalane, Isodecyl Neopentanoate, Isononyl Isononanoate, Ethylhexyl Palmitate, Polysilicone-11, Ethylene/Propylene/Styrene Copolymer, Sodium Hyaluronate, Silica Dimethyl Silylate, Trihydroxystearin, Butylene Glycol/Ethylene/Propylene Copolymer, BHT' },
+
+{ b:'Paula’s Choice', n:'Skin Perfecting 2% BHA Liquid Exfoliant', c:'Treatment', k:['bha','salicylic','blackheads'],
+  ing:'Aqua, Methylpropanediol, Butylene Glycol, Salicylic Acid, Polysorbate 20, Camellia Oleifera Leaf Extract, Sodium Hydroxide, Tetrasodium EDTA' },
+
+{ b:'Paula’s Choice', n:'10% Azelaic Acid Booster', c:'Treatment', k:['azelaic','rosacea'],
+  ing:'Aqua, Azelaic Acid, Dimethicone, Glycerin, Cetearyl Alcohol, Salicylic Acid, Adenosine, Allantoin, Bisabolol, Glycyrrhiza Glabra Root Extract, Sodium Hyaluronate, Tocopherol, Dimethicone Crosspolymer, Ceteareth-20, Xanthan Gum, Disodium EDTA, Phenoxyethanol, Benzoic Acid' },
+
+{ b:'Differin', n:'Adapalene Gel 0.1%', c:'Retinoid', k:['adapalene','acne gel'],
+  ing:'Adapalene, Carbomer 940, Edetate Disodium, Methylparaben, Poloxamer 182, Propylene Glycol, Purified Water, Sodium Hydroxide' },
+
+{ b:'La Roche-Posay', n:'Effaclar Duo+ M', c:'Treatment', k:['effaclar','spots'],
+  ing:'Aqua, Glycerin, Dimethicone, Isocetyl Stearate, Niacinamide, Silica, Zinc PCA, Procerad, Piroctone Olamine, Salicylic Acid, Capryloyl Salicylic Acid, Mannose, Sodium Hyaluronate, Dimethiconol, Isohexadecane, Carbomer, Sodium Hydroxide, Disodium EDTA, Caprylyl Glycol, Phenoxyethanol' },
+
+{ b:'COSRX', n:'Advanced Snail 96 Mucin Power Essence', c:'Serum', k:['snail','essence','korean'],
+  ing:'Snail Secretion Filtrate, Betaine, Butylene Glycol, 1,2-Hexanediol, Sodium Hyaluronate, Panthenol, Arginine, Allantoin, Ethyl Hexanediol, Sodium Polyacrylate, Carbomer, Phenoxyethanol' },
+
+{ b:'COSRX', n:'BHA Blackhead Power Liquid', c:'Treatment', k:['bha','betaine salicylate'],
+  ing:'Aqua, Butylene Glycol, Betaine Salicylate, Niacinamide, Arginine, Panthenol, Sodium Hyaluronate, 1,2-Hexanediol, Ethyl Hexanediol, Xanthan Gum' },
+
+{ b:'Beauty of Joseon', n:'Glow Serum : Propolis + Niacinamide', c:'Serum', k:['propolis','korean'],
+  ing:'Propolis Extract, Aqua, Butylene Glycol, Niacinamide, 1,2-Hexanediol, Glycerin, Panthenol, Betaine, Sodium Hyaluronate, Allantoin, Ethylhexylglycerin, Carbomer, Tromethamine, Adenosine, Xanthan Gum, Disodium EDTA' },
+
+{ b:'SKIN1004', n:'Madagascar Centella Ampoule', c:'Serum', k:['centella','cica','korean'],
+  ing:'Centella Asiatica Extract, Butylene Glycol, 1,2-Hexanediol, Glycerin, Betaine, Panthenol, Sodium Hyaluronate, Madecassoside, Xanthan Gum, Ethylhexylglycerin' },
+
+{ b:'Anua', n:'Heartleaf 77% Soothing Toner', c:'Toner', k:['heartleaf','houttuynia','korean'],
+  ing:'Houttuynia Cordata Extract, Aqua, Butylene Glycol, Glycerin, 1,2-Hexanediol, Niacinamide, Panthenol, Sodium Hyaluronate, Dipotassium Glycyrrhizate, Allantoin, Ethylhexylglycerin, Carbomer, Tromethamine, Disodium EDTA' },
+
+{ b:'Naturium', n:'Niacinamide Serum 12% Plus Zinc 2%', c:'Serum', k:['niacinamide','oil control'],
+  ing:'Aqua, Niacinamide, Propanediol, Zinc PCA, Glycerin, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Sodium Hyaluronate, Allantoin, Panthenol, Polysorbate 60, Xanthan Gum, Citric Acid, Sodium Citrate, Caprylyl Glycol, Ethylhexylglycerin, Phenoxyethanol' },
+
+{ b:'Good Molecules', n:'Discoloration Correcting Serum', c:'Serum', k:['tranexamic','dark marks'],
+  ing:'Aqua, Niacinamide, Propanediol, Tranexamic Acid, Glycerin, 4-Butylresorcinol, Sodium Hyaluronate, Ethyl Ascorbic Acid, Allantoin, Xanthan Gum, Caprylyl Glycol, Ethylhexylglycerin, Phenoxyethanol' },
+
+{ b:'SkinCeuticals', n:'C E Ferulic', c:'Serum', k:['vitamin c','antioxidant'],
+  ing:'Aqua, Ethoxydiglycol, Ascorbic Acid, Propylene Glycol, Glycerin, Laureth-23, Phenoxyethanol, Tocopherol, Triethanolamine, Ferulic Acid, Panthenol, Sodium Hyaluronate' },
+
+{ b:'Drunk Elephant', n:'T.L.C. Framboos Glycolic Night Serum', c:'Treatment', k:['glycolic','aha bha'],
+  ing:'Aqua, Glycolic Acid, Butylene Glycol, Glycerin, Sodium Hydroxide, Lactic Acid, Salicylic Acid, Citric Acid, Tartaric Acid, Rubus Idaeus Fruit Extract, Opuntia Ficus-Indica Extract, Aloe Barbadensis Leaf Juice, Allantoin, Panthenol, Sodium Hyaluronate, Hydroxyethylcellulose, Disodium EDTA, Phenoxyethanol' },
+
+{ b:'Krave Beauty', n:'Great Barrier Relief', c:'Serum', k:['barrier','tamanu'],
+  ing:'Aqua, Butylene Glycol, Glycerin, Niacinamide, Calophyllum Inophyllum Seed Oil, Centella Asiatica Extract, Panthenol, Sodium Hyaluronate, Allantoin, Tocopherol, Madecassoside, Caprylyl Glycol, Xanthan Gum, Ethylhexylglycerin, 1,2-Hexanediol' },
+
+{ b:'The Inkey List', n:'Niacinamide Serum', c:'Serum', k:['niacinamide','budget'],
+  ing:'Aqua, Niacinamide, Propanediol, Zinc PCA, Hyaluronic Acid, Allantoin, Sodium Hydroxide, Xanthan Gum, Caprylyl Glycol, Ethylhexylglycerin, Phenoxyethanol' },
+
+/* ——— MOISTURISERS ————————————————————————————————————————— */
+{ b:'CeraVe', n:'Moisturizing Cream', c:'Moisturiser', k:['tub','body','dry skin'],
+  ing:'Aqua, Glycerin, Cetearyl Alcohol, Caprylic/Capric Triglyceride, Cetyl Alcohol, Ceteareth-20, Petrolatum, Dimethicone, Behentrimonium Methosulfate, Ceramide NP, Ceramide AP, Ceramide EOP, Sodium Hyaluronate, Cholesterol, Phenoxyethanol, Disodium EDTA, Sodium Lauroyl Lactylate, Ethylhexylglycerin, Tocopherol, Phytosphingosine, Xanthan Gum, Polyglyceryl-3 Diisostearate' },
+
+{ b:'CeraVe', n:'PM Facial Moisturizing Lotion', c:'Moisturiser', k:['night','niacinamide'],
+  ing:'Aqua, Glycerin, Caprylic/Capric Triglyceride, Niacinamide, Cetearyl Alcohol, Ceteareth-20, Hyaluronic Acid, Ceramide NP, Ceramide AP, Ceramide EOP, Cholesterol, Dimethicone, Phytosphingosine, Sodium Lauroyl Lactylate, Phenoxyethanol, Disodium EDTA, Xanthan Gum, Tocopherol, Ethylhexylglycerin' },
+
+{ b:'La Roche-Posay', n:'Toleriane Double Repair Face Moisturizer', c:'Moisturiser', k:['toleriane','barrier'],
+  ing:'Aqua, Glycerin, Dimethicone, Niacinamide, Isononyl Isononanoate, Isopropyl Lauroyl Sarcosinate, Dimethiconol, Tocopherol, Ceramide NP, Sodium Hyaluronate, Carbomer, Sodium Hydroxide, Disodium EDTA, Caprylyl Glycol, Phenoxyethanol, Zinc PCA' },
+
+{ b:'Vanicream', n:'Daily Facial Moisturizer', c:'Moisturiser', k:['fragrance free','sensitive'],
+  ing:'Aqua, Glycerin, Squalane, Cetearyl Alcohol, Ceteareth-20, Dimethicone, Ceramide NP, Ceramide AP, Ceramide EOP, Cholesterol, Sodium Hyaluronate, Phytosphingosine, Behentrimonium Methosulfate, Caprylyl Glycol, Xanthan Gum, Disodium EDTA, Phenoxyethanol' },
+
+{ b:'Neutrogena', n:'Hydro Boost Water Gel', c:'Moisturiser', k:['hydro boost','gel cream'],
+  ing:'Aqua, Dimethicone, Glycerin, Dimethicone/Vinyl Dimethicone Crosspolymer, Phenoxyethanol, Cetearyl Olivate, Polyacrylamide, Sorbitan Olivate, C13-14 Isoparaffin, Chlorphenesin, Carbomer, Sodium Hyaluronate, Dimethiconol, Laureth-7, Ethylhexylglycerin, Sodium Hydroxide, Blue 1, Parfum' },
+
+{ b:'First Aid Beauty', n:'Ultra Repair Cream', c:'Moisturiser', k:['eczema','oatmeal'],
+  ing:'Aqua, Stearic Acid, Glycerin, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Squalane, Glyceryl Stearate, Avena Sativa Kernel Flour, Dimethicone, Allantoin, Ceramide NP, Butyrospermum Parkii Butter, Panthenol, Tocopheryl Acetate, Sodium Hyaluronate, Ceteareth-20, Xanthan Gum, Disodium EDTA, Phenoxyethanol, Caprylyl Glycol' },
+
+{ b:'Byoma', n:'Moisturizing Rich Cream', c:'Moisturiser', k:['barrier','ceramides'],
+  ing:'Aqua, Glycerin, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Squalane, Glyceryl Stearate, Niacinamide, Ceramide NP, Ceramide AP, Ceramide EOP, Cholesterol, Phytosphingosine, Panthenol, Sodium Hyaluronate, Ceteareth-20, Beta-Glucan, Xanthan Gum, Caprylyl Glycol, Ethylhexylglycerin, Phenoxyethanol' },
+
+{ b:'Beauty of Joseon', n:'Dynasty Cream', c:'Moisturiser', k:['ginseng','korean'],
+  ing:'Aqua, Glycerin, Butylene Glycol, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Panax Ginseng Root Extract, Niacinamide, Squalane, Glyceryl Stearate, Cetearyl Olivate, Sorbitan Olivate, Hydrogenated Lecithin, Adenosine, Sodium Hyaluronate, Panthenol, 1,2-Hexanediol, Xanthan Gum, Ethylhexylglycerin, Parfum' },
+
+{ b:'Nivea', n:'Creme (Blue Tin)', c:'Moisturiser', k:['body','classic'],
+  ing:'Aqua, Paraffinum Liquidum, Cera Microcristallina, Glycerin, Lanolin Alcohol, Paraffin, Panthenol, Magnesium Sulfate, Decyl Oleate, Octyldodecanol, Aluminum Stearates, Citric Acid, Magnesium Stearate, Parfum, Limonene, Geraniol, Linalool, Citronellol, Eugenol' },
+
+{ b:'Vaseline', n:'Original Petroleum Jelly', c:'Occlusive', k:['slugging','vaseline'],
+  ing:'Petrolatum' },
+
+{ b:'Aquaphor', n:'Healing Ointment', c:'Occlusive', k:['slugging','cracked skin'],
+  ing:'Petrolatum, Mineral Oil, Ceresin, Lanolin Alcohol, Panthenol, Glycerin, Bisabolol' },
+
+{ b:'Weleda', n:'Skin Food', c:'Moisturiser', k:['rich','dry patches'],
+  ing:'Helianthus Annuus Seed Oil, Aqua, Lanolin, Glycerin, Alcohol, Beeswax, Hydrolyzed Beeswax, Viola Tricolor Extract, Chamomilla Recutita Flower Extract, Calendula Officinalis Flower Extract, Rosmarinus Officinalis Leaf Extract, Parfum, Limonene, Linalool, Geraniol, Citral, Coumarin' },
+
+{ b:'Clinique', n:'Dramatically Different Moisturizing Lotion+', c:'Moisturiser', k:['yellow bottle'],
+  ing:'Aqua, Mineral Oil, Glycerin, Petrolatum, Isohexadecane, Butylene Glycol, Cetearyl Alcohol, Ceteareth-20, Sesamum Indicum Seed Oil, Sodium Hyaluronate, Caffeine, Cucumis Sativus Fruit Extract, Tocopheryl Acetate, Dimethicone, Carbomer, Sodium Hydroxide, Disodium EDTA, Phenoxyethanol' },
+
+{ b:'Laneige', n:'Water Sleeping Mask', c:'Moisturiser', k:['sleeping mask','korean'],
+  ing:'Aqua, Butylene Glycol, Cyclopentasiloxane, Glycerin, Trehalose, Cyclohexasiloxane, Dimethicone, Betaine, Squalane, Sodium Hyaluronate, Panthenol, Hydrogenated Lecithin, Ammonium Acryloyldimethyltaurate/VP Copolymer, Xanthan Gum, Disodium EDTA, Ethylhexylglycerin, Parfum, Linalool, Limonene' },
+
+{ b:'Illiyoon', n:'Ceramide Ato Concentrate Cream', c:'Moisturiser', k:['ceramide','body','eczema'],
+  ing:'Aqua, Glycerin, Caprylic/Capric Triglyceride, Butylene Glycol, Cetearyl Alcohol, Glyceryl Stearate, Squalane, Ceramide NP, Panthenol, Beta-Glucan, Allantoin, Dipotassium Glycyrrhizate, Hydrogenated Lecithin, Stearic Acid, Xanthan Gum, Caprylyl Glycol, 1,2-Hexanediol, Disodium EDTA' },
+
+/* ——— SUNSCREENS ——————————————————————————————————————————— */
+{ b:'La Roche-Posay', n:'Anthelios UVMune 400 Invisible Fluid SPF50+', c:'Sunscreen', k:['anthelios','uvmune'],
+  ing:'Aqua, Alcohol Denat., Diisopropyl Sebacate, Dibutyl Adipate, Ethylhexyl Salicylate, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol, Drometrizole Trisiloxane, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Butyl Methoxydibenzoylmethane, Glycerin, Propanediol, Dimethicone, Isohexadecane, Tocopherol, Caprylyl Glycol, Xanthan Gum, Disodium EDTA, Parfum' },
+
+{ b:'EltaMD', n:'UV Clear Broad-Spectrum SPF 46', c:'Sunscreen', k:['acne','niacinamide','mineral'],
+  ing:'Zinc Oxide, Octinoxate, Aqua, Cyclopentasiloxane, Niacinamide, Phenyl Trimethicone, Dimethicone, Lactic Acid, Sodium Hyaluronate, Tocopheryl Acetate, Thioctic Acid, Iodopropynyl Butylcarbamate, Sodium Chloride, Triethoxycaprylylsilane, Butyloctyl Salicylate' },
+
+{ b:'Supergoop!', n:'Unseen Sunscreen SPF 40', c:'Sunscreen', k:['primer','invisible'],
+  ing:'Isododecane, Dimethicone, Homosalate, Octisalate, Avobenzone, Octocrylene, Isohexadecane, Dimethicone Crosspolymer, Silica, Butyloctyl Salicylate, Tocopherol, Bisabolol, Caprylyl Glycol, Ethylhexylglycerin' },
+
+{ b:'Beauty of Joseon', n:'Relief Sun : Rice + Probiotics SPF50+', c:'Sunscreen', k:['korean','rice sunscreen'],
+  ing:'Aqua, Oryza Sativa Extract, Dibutyl Adipate, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Glycerin, Ethylhexyl Triazone, Niacinamide, Butyl Methoxydibenzoylmethane, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Dicaprylyl Carbonate, Cetearyl Alcohol, Glyceryl Stearate, Panthenol, Lactobacillus Ferment, Centella Asiatica Extract, 1,2-Hexanediol, Xanthan Gum, Ethylhexylglycerin, Adenosine' },
+
+{ b:'Round Lab', n:'Birch Juice Moisturizing Sun Cream SPF50+', c:'Sunscreen', k:['korean','birch'],
+  ing:'Betula Platyphylla Japonica Juice, Aqua, Dibutyl Adipate, Glycerin, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Ethylhexyl Triazone, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Butylene Glycol, Cetearyl Alcohol, Glyceryl Stearate, Panthenol, Sodium Hyaluronate, Allantoin, 1,2-Hexanediol, Xanthan Gum, Ethylhexylglycerin, Adenosine' },
+
+{ b:'Neutrogena', n:'Ultra Sheer Dry-Touch SPF 55', c:'Sunscreen', k:['dry touch'],
+  ing:'Avobenzone, Homosalate, Octisalate, Octocrylene, Oxybenzone, Aqua, Silica, Butylene Glycol, Styrene/Acrylates Copolymer, Dimethicone, Caprylyl Methicone, Chlorphenesin, Ethylhexylglycerin, Trisodium EDTA, Xanthan Gum, Parfum' },
+
+{ b:'CeraVe', n:'Hydrating Mineral Sunscreen SPF 30', c:'Sunscreen', k:['mineral','zinc'],
+  ing:'Zinc Oxide, Titanium Dioxide, Aqua, Glycerin, Isododecane, Caprylic/Capric Triglyceride, Niacinamide, Ceramide NP, Ceramide AP, Ceramide EOP, Hyaluronic Acid, Cholesterol, Phytosphingosine, Dimethicone, Silica, Tocopherol, Xanthan Gum, Disodium EDTA, Phenoxyethanol' },
+
+{ b:'Bioré', n:'UV Aqua Rich Watery Essence SPF50+', c:'Sunscreen', k:['japanese','watery'],
+  ing:'Aqua, Alcohol Denat., Ethylhexyl Methoxycinnamate, Butylene Glycol, Dimethicone, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Isopropyl Palmitate, Hydroxyethylcellulose, Sodium Hyaluronate, Citrus Grandis Extract, Silica, Agar, Dimethicone Crosspolymer, EDTA-2Na, Phenoxyethanol, Parfum' },
+
+{ b:'Black Girl Sunscreen', n:'Broad Spectrum SPF 30', c:'Sunscreen', k:['no white cast'],
+  ing:'Avobenzone, Homosalate, Octisalate, Octocrylene, Aqua, Butyrospermum Parkii Butter, Cocos Nucifera Oil, Persea Gratissima Oil, Glycerin, Carthamus Tinctorius Seed Oil, Aloe Barbadensis Leaf Juice, Tocopheryl Acetate, Cetearyl Alcohol, Glyceryl Stearate, Xanthan Gum, Phenoxyethanol, Ethylhexylglycerin' },
+
+/* ——— MAKEUP ——————————————————————————————————————————————— */
+{ b:'Estée Lauder', n:'Double Wear Stay-in-Place Foundation', c:'Foundation', k:['long wear','full coverage'],
+  ing:'Aqua, Cyclopentasiloxane, Trimethylsiloxysilicate, Butylene Glycol, PEG-10 Dimethicone, Alcohol Denat., Cyclohexasiloxane, Nylon-12, Sodium Chloride, Methyl Methacrylate Crosspolymer, Dimethicone, Aluminum Hydroxide, Tocopheryl Acetate, Caffeine, Disodium EDTA, Phenoxyethanol, Mica, Titanium Dioxide, Iron Oxides' },
+
+{ b:'Maybelline', n:'Fit Me Matte + Poreless Foundation', c:'Foundation', k:['fit me','drugstore','matte'],
+  ing:'Aqua, Dimethicone, Isododecane, Talc, Isohexadecane, PEG-10 Dimethicone, Sodium Chloride, Nylon-12, Silica, Dimethicone Crosspolymer, Aluminum Starch Octenylsuccinate, Disteardimonium Hectorite, Tocopherol, Phenoxyethanol, Parfum, Titanium Dioxide, Iron Oxides' },
+
+{ b:'Fenty Beauty', n:'Pro Filt’r Soft Matte Longwear Foundation', c:'Foundation', k:['fenty','matte'],
+  ing:'Aqua, Cyclopentasiloxane, Isododecane, Dimethicone, PEG-10 Dimethicone, Trimethylsiloxysilicate, Butylene Glycol, Sodium Chloride, Silica, Dimethicone Crosspolymer, Polymethylsilsesquioxane, Synthetic Fluorphlogopite, Tocopheryl Acetate, Disodium EDTA, Phenoxyethanol, Mica, Titanium Dioxide, Iron Oxides' },
+
+{ b:'e.l.f.', n:'Halo Glow Liquid Filter', c:'Complexion', k:['glow','filter','dupe'],
+  ing:'Aqua, Dimethicone, Glycerin, Isododecane, Butylene Glycol, Dimethicone Crosspolymer, Squalane, Sodium Hyaluronate, Polymethylsilsesquioxane, Synthetic Fluorphlogopite, Silica, Tocopheryl Acetate, Disodium EDTA, Phenoxyethanol, Ethylhexylglycerin, Mica, Titanium Dioxide, Iron Oxides' },
+
+{ b:'NARS', n:'Radiant Creamy Concealer', c:'Concealer', k:['nars','concealer'],
+  ing:'Aqua, Cyclopentasiloxane, Dimethicone, Butylene Glycol, PEG-10 Dimethicone, Isododecane, Glycerin, Boron Nitride, Nylon-12, Dimethicone Crosspolymer, Sodium Chloride, Tocopheryl Acetate, Magnesium Sulfate, Disodium EDTA, Phenoxyethanol, Mica, Titanium Dioxide, Iron Oxides' },
+
+{ b:'Rare Beauty', n:'Soft Pinch Liquid Blush', c:'Blush', k:['rare beauty','liquid blush'],
+  ing:'Aqua, Dimethicone, Glycerin, Isododecane, Butylene Glycol, Dimethicone Crosspolymer, Silica, Trimethylsiloxysilicate, Polymethylsilsesquioxane, Tocopheryl Acetate, Sodium Hyaluronate, Phenoxyethanol, Ethylhexylglycerin, Disodium EDTA, Mica, Titanium Dioxide, Iron Oxides, Red 7 Lake, Red 6' },
+
+{ b:'Milk Makeup', n:'Hydro Grip Primer', c:'Primer', k:['grip','hydrating primer'],
+  ing:'Aqua, Glycerin, Butylene Glycol, Propanediol, Cannabis Sativa Seed Oil, Sodium Hyaluronate, Aloe Barbadensis Leaf Juice, Hydroxyethylcellulose, Sclerotium Gum, Xanthan Gum, Caprylyl Glycol, 1,2-Hexanediol, Phenoxyethanol, Disodium EDTA' },
+
+{ b:'Laura Mercier', n:'Translucent Loose Setting Powder', c:'Powder', k:['setting powder','baking'],
+  ing:'Talc, Zinc Stearate, Magnesium Myristate, Dimethicone, Methicone, Tocopheryl Acetate, Silica, Mica, Titanium Dioxide, Iron Oxides' },
+
+{ b:'Charlotte Tilbury', n:'Airbrush Flawless Setting Powder', c:'Powder', k:['setting powder'],
+  ing:'Mica, Silica, Boron Nitride, Zinc Stearate, Dimethicone, Nylon-12, Methyl Methacrylate Crosspolymer, Tocopheryl Acetate, Caprylyl Glycol, Phenoxyethanol, Titanium Dioxide, Iron Oxides' },
+
+{ b:'Clinique', n:'Even Better Makeup SPF 15', c:'Foundation', k:['even better','dark spots'],
+  ing:'Aqua, Cyclopentasiloxane, Titanium Dioxide, Butylene Glycol, PEG-10 Dimethicone, Glycerin, Octinoxate, Trimethylsiloxysilicate, Sodium Chloride, Ascorbyl Glucoside, Sodium Hyaluronate, Tocopheryl Acetate, Silica, Dimethicone, Disodium EDTA, Phenoxyethanol, Mica, Iron Oxides' }
 ];
 
 </script>
@@ -1185,7 +1787,8 @@ window.CONFLICTS = [
   var SHORT = { acne:'ACNE', fungal:'FUNGAL', rosacea:'ROSAC', eczema:'ECZ', sensitive:'SENS', preg:'PREG' };
 
   /* ——— state ——— */
-  var state = { q:'', mode:'search', profile:[], filter:'all' };
+  var PRODUCTS = window.PRODUCTS || [];
+  var state = { q:'', tab:'product', profile:[], filter:'all', product:null };
 
   var $ = function (s) { return document.querySelector(s); };
   var out = $('#output'), qEl = $('#q'), drawer = $('#drawer'), scrim = $('#scrim');
@@ -1217,7 +1820,7 @@ window.CONFLICTS = [
     }
     var vals = CONCERNS.map(function (c) { return v(ing, c.id); });
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
-    if (lo <= -2) return { val:-1, label:'Depends on skin', driver:null };
+    if (lo <= -2) return { val:-1, label:'Depends', driver:null };
     if (lo === -1) return { val:0, label:'Mostly fine', driver:null };
     if (hi === 2) return { val:2, label:'Helps', driver:null };
     return { val:1, label:'Safe', driver:null };
@@ -1247,7 +1850,16 @@ window.CONFLICTS = [
     var k = norm(raw);
     if (!k) return null;
     for (var i = 0; i < INDEX.length; i++) if (INDEX[i].key === k) return INDEX[i].ing;
-    /* tolerate label variants: "sodium hyaluronate 1%", "aqua/water/eau" */
+    /* "Aqua/Water/Eau" lists synonyms inside one label entry */
+    if (raw.indexOf('/') > -1) {
+      var parts = String(raw).split('/');
+      for (i = 0; i < parts.length; i++) {
+        for (var j = 0; j < INDEX.length; j++) {
+          if (INDEX[j].key === norm(parts[i])) return INDEX[j].ing;
+        }
+      }
+    }
+    /* tolerate "sodium hyaluronate 1%", "retinol 0.5% in squalane" */
     for (i = 0; i < INDEX.length; i++) {
       var key = INDEX[i].key;
       if (key.length > 5 && (k.indexOf(key) === 0 || k.indexOf(' ' + key) > -1)) return INDEX[i].ing;
@@ -1279,14 +1891,44 @@ window.CONFLICTS = [
     return hits.map(function (h) { return h.ing; });
   }
 
-  /* ——— label parsing ——— */
+  /* ——— product shelf ——— */
+  PRODUCTS.forEach(function (p, i) {
+    p._i = i;
+    p._key = norm(p.b + ' ' + p.n + ' ' + p.c + ' ' + (p.k || []).join(' '));
+  });
+
+  function searchProducts(raw) {
+    var k = norm(raw);
+    if (!k) return PRODUCTS.slice();
+    var terms = k.split(' ').filter(Boolean);
+    return PRODUCTS.filter(function (p) {
+      return terms.every(function (t) { return p._key.indexOf(t) > -1; });
+    }).sort(function (a, b) {
+      var ab = norm(a.b).indexOf(terms[0]) === 0 ? 0 : 1;
+      var bb = norm(b.b).indexOf(terms[0]) === 0 ? 0 : 1;
+      return ab - bb || a.b.localeCompare(b.b) || a.n.localeCompare(b.n);
+    });
+  }
+
+  /* ——— label parsing ———
+     Real INCI lists contain commas that belong to a name — 1,2-Hexanediol,
+     Acrylates/C10-30 Alkyl Acrylate Crosspolymer. Splitting naively shreds
+     them, so digit-comma-digit is protected before the split and restored. */
+  var COMMA = '\u0001';
+
   function parseLabel(text) {
     return text
       .replace(/^\s*ingredients?\s*[:\-]/i, '')
-      .split(/[,;\n•\|]+/)
-      .map(function (t) { return t.replace(/\.$/, '').trim(); })
+      .replace(/(\d)\s*,\s*(\d)/g, '$1' + COMMA + '$2')
+      .split(/[,;\n\u2022\|]+/)
+      .map(function (t) {
+        return t.split(COMMA).join(',')
+          .replace(/\band\b/gi, ' ')
+          .replace(/[.*]+$/, '')
+          .trim();
+      })
       .filter(function (t) { return t.length > 1; })
-      .slice(0, 120);
+      .slice(0, 160);
   }
   function looksLikeLabel(text) {
     return /[,;\n]/.test(text) && parseLabel(text).length > 2;
@@ -1375,44 +2017,53 @@ window.CONFLICTS = [
     out.innerHTML = html;
   }
 
-  function renderReport() {
-    var tokens = parseLabel(state.q);
-    var rows = tokens.map(function (t, i) {
-      var ing = lookup(t);
-      return { raw:t, ing:ing, pos:i, vd:ing ? verdict(ing) : null };
+  /* ——— scan core: shared by a pasted label and a product on file ——— */
+  function resolve(text) {
+    var seen = {};
+    return parseLabel(text).map(function (t, i) {
+      return { raw: t, ing: lookup(t), pos: i };
+    }).filter(function (r) {
+      var k = norm(r.raw);
+      if (seen[k]) return false;
+      seen[k] = true;
+      return true;
     });
+  }
 
+  function judge(res) {
     var bad = 0, warn = 0, fine = 0, unknown = 0;
-    rows.forEach(function (r) {
-      if (!r.ing) { unknown++; return; }
-      if (r.vd.val <= -2) bad++;
+    res.forEach(function (r) {
+      r.vd = r.ing ? verdict(r.ing) : null;
+      if (!r.ing) unknown++;
+      else if (r.vd.val <= -2) bad++;
       else if (r.vd.val === -1) warn++;
       else fine++;
     });
-
-    var ranked = rows.slice().sort(function (a, b) {
+    var ranked = res.slice().sort(function (a, b) {
       var av = a.ing ? a.vd.val : 99, bv = b.ing ? b.vd.val : 99;
       return av - bv || a.pos - b.pos;
     });
+    return { res: res, ranked: ranked, bad: bad, warn: warn, fine: fine, unknown: unknown };
+  }
 
-    var who = state.profile.length
+  function judgedFor() {
+    return state.profile.length
       ? state.profile.map(function (c) {
           return CONCERNS.filter(function (x) { return x.id === c; })[0].label.toLowerCase();
         }).join(' + ')
       : 'skin in general';
+  }
 
-    var html = '<div class="section-head"><h2>Label read</h2>' +
-      '<span class="meta">' + tokens.length + ' ingredients &middot; judged for ' + esc(who) + '</span></div>';
-
-    html += '<div class="report"><div class="report-head">' +
-      tally('bad', bad, 'Avoid') + tally('warn', warn, 'Caution') +
-      tally('ok', fine, 'Fine') + tally('dim', unknown, 'Not in register') +
+  function reportBody(sc) {
+    var html = '<div class="report"><div class="report-head">' +
+      tally('bad', sc.bad, 'Avoid') + tally('warn', sc.warn, 'Caution') +
+      tally('ok', sc.fine, 'Fine') + tally('dim', sc.unknown, 'Not in register') +
       '</div>' +
       '<div class="rowhead"><span class="idx">#</span>' +
       '<span class="nm">Ingredient</span><span class="why">What it is doing here</span>' +
       '<span>Verdict</span></div><div class="rows">';
 
-    ranked.forEach(function (r) {
+    sc.ranked.forEach(function (r) {
       if (!r.ing) {
         html += '<div class="row unknown"><span class="idx">' + (r.pos + 1) + '</span>' +
           '<span class="nm">' + esc(r.raw) + '</span>' +
@@ -1421,17 +2072,17 @@ window.CONFLICTS = [
         return;
       }
       var why = (r.vd.driver && r.ing.note && r.ing.note[r.vd.driver]) || r.ing.does;
-      html += '<button class="row" type="button" data-i="' + r.ing._i + '">' +
+      html += '<button class="row" type="button" data-i="' + r.ing._i + '"' +
+        ' title="' + esc(r.raw) + ' \u2192 ' + esc(r.ing.n) + '">' +
         '<span class="idx">' + (r.pos + 1) + '</span>' +
-        '<span class="nm">' + esc(r.ing.n) + '</span>' +
+        '<span class="nm">' + esc(r.raw) + '</span>' +
         '<span class="why">' + esc(why) + '</span>' + rowFlags(r.ing) +
         '<span class="verdict v' + r.vd.val + '">' + esc(r.vd.label) + '</span></button>';
     });
     html += '</div>';
 
-    /* layering conflicts inside this one product */
     var present = {};
-    rows.forEach(function (r) {
+    sc.res.forEach(function (r) {
       if (r.ing) groups(r.ing).forEach(function (g) { present[g] = true; });
     });
     CONFLICTS.forEach(function (c) {
@@ -1441,13 +2092,80 @@ window.CONFLICTS = [
           '<p>' + esc(c.body) + '</p></div>';
       }
     });
+    return html + '</div>';
+  }
 
-    html += '</div>';
+  /* ——— label tab ——— */
+  function renderReport() {
+    var sc = judge(resolve(state.q));
+    if (!sc.res.length) {
+      out.innerHTML = '<div class="section-head"><h2>Label read</h2></div>' +
+        '<div class="empty"><b>Nothing to read yet.</b>Paste an ingredient list — commas, semicolons or one per line all work.</div>';
+      return;
+    }
+    out.innerHTML = '<div class="section-head"><h2>Label read</h2>' +
+      '<span class="meta">' + sc.res.length + ' ingredients &middot; judged for ' + esc(judgedFor()) + '</span></div>' +
+      reportBody(sc);
+  }
 
-    if (!tokens.length) {
-      html = '<div class="empty"><b>Nothing to read.</b>Paste an ingredient list separated by commas.</div>';
+  /* ——— product tab ——— */
+  function productCard(p) {
+    var sc = judge(p._res);
+    var risk = sc.bad ? 2 : (sc.warn ? 1 : 0);
+    var segs = '';
+    if (sc.bad) segs += '<span class="seg bad">' + sc.bad + ' avoid</span>';
+    if (sc.warn) segs += '<span class="seg warn">' + sc.warn + ' caution</span>';
+    if (!sc.bad && !sc.warn) segs += '<span class="seg ok">nothing flagged</span>';
+    segs += '<span class="seg">' + p._res.length + ' ingredients</span>';
+    return '<button class="prod r' + risk + '" type="button" data-p="' + p._i + '">' +
+      '<span class="brand">' + esc(p.b) + '</span>' +
+      '<h3>' + esc(p.n) + '</h3>' +
+      '<span class="kind">' + esc(p.c) + '</span>' +
+      '<span class="split">' + segs + '</span></button>';
+  }
+
+  function renderShelf() {
+    var list = searchProducts(state.q);
+    var heading = state.q ? 'Products matching &ldquo;' + esc(state.q) + '&rdquo;' : 'The shelf';
+    var html = '<div class="section-head"><h2>' + heading + '</h2>' +
+      '<span class="meta">' + list.length + ' of ' + PRODUCTS.length + ' products &middot; judged for ' +
+      esc(judgedFor()) + '</span></div>';
+
+    if (!list.length) {
+      var ing = search(state.q)[0];
+      html += '<div class="empty"><b>No product on the shelf matches that.</b>' +
+        'The shelf holds ' + PRODUCTS.length + ' products, not the whole market. ' +
+        (ing ? 'But <b style="display:inline;font-size:inherit">' + esc(ing.n) + '</b> is an ingredient on file — switch to the Ingredient tab. ' : '') +
+        'Otherwise, copy the ingredient list off the packaging and use the Whole label tab.</div>';
+    } else {
+      html += '<div class="shelf">' + list.map(productCard).join('') + '</div>';
     }
     out.innerHTML = html;
+  }
+
+  function renderProduct() {
+    var p = PRODUCTS[state.product];
+    var sc = judge(p._res);
+    var head = sc.bad
+      ? sc.bad + ' ingredient' + (sc.bad > 1 ? 's' : '') + ' to avoid for ' + judgedFor()
+      : sc.warn
+        ? 'Nothing to avoid, ' + sc.warn + ' to keep an eye on for ' + judgedFor()
+        : 'Nothing flagged for ' + judgedFor();
+
+    out.innerHTML =
+      '<div class="section-head"><h2>Product</h2>' +
+        '<span class="meta"><button class="hint" type="button" data-back="1">&larr; Back to the shelf</button></span></div>' +
+      '<div class="dossier">' +
+        '<span class="brand">' + esc(p.b) + '</span>' +
+        '<h2>' + esc(p.n) + '</h2>' +
+        '<span class="kind">' + esc(p.c) + ' &middot; ' + p._res.length + ' ingredients on file &middot; ' + esc(head) + '</span>' +
+        '<div class="provenance">' +
+          '<p><b>Reference formula.</b> Reconstructed from published ingredient lists — not read from your bottle. ' +
+          'Brands reformulate and the same product differs by region, so check this against your packaging.</p>' +
+          '<button class="btn" type="button" data-uselabel="1">Paste my own label</button>' +
+        '</div>' +
+      '</div>' +
+      reportBody(sc);
   }
 
   function tally(tone, n, label) {
@@ -1534,17 +2252,36 @@ window.CONFLICTS = [
     $('#chipClear').hidden = !state.profile.length;
   }
 
-  function setStatus() {
-    var isLabel = looksLikeLabel(state.q);
-    $('#modeLabel').textContent = isLabel ? 'Label scan' : 'Search';
+  var PLACEHOLDER = {
+    product: 'cerave foaming cleanser',
+    ingredient: 'niacinamide',
+    label: 'Aqua, Glycerin, Caprylic/Capric Triglyceride, Niacinamide, Parfum…'
+  };
+  var ACTION = { product: 'Look up', ingredient: 'Search', label: 'Read label' };
+
+  function setChrome() {
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+      t.setAttribute('aria-selected', String(t.getAttribute('data-tab') === state.tab));
+    });
+    qEl.placeholder = PLACEHOLDER[state.tab];
+    $('#readBtn').textContent = ACTION[state.tab];
     $('#statusLine').textContent = state.profile.length
       ? state.profile.length + ' concern' + (state.profile.length > 1 ? 's' : '') + ' active'
       : 'No skin profile set';
   }
 
   function render() {
-    setStatus();
-    if (state.mode === 'report') renderReport(); else renderBrowse();
+    setChrome();
+    if (state.tab === 'label') renderReport();
+    else if (state.tab === 'ingredient') renderBrowse();
+    else if (state.product !== null) renderProduct();
+    else renderShelf();
+  }
+
+  function setTab(tab, keepProduct) {
+    state.tab = tab;
+    if (!keepProduct) state.product = null;
+    state.filter = 'all';
   }
 
   function autosize() {
@@ -1559,36 +2296,68 @@ window.CONFLICTS = [
     autosize();
     clearTimeout(timer);
     timer = setTimeout(function () {
-      state.mode = looksLikeLabel(state.q) ? 'report' : 'search';
+      if (looksLikeLabel(state.q)) setTab('label');
+      else if (state.tab === 'product') state.product = null;
       render();
     }, 120);
   });
 
   qEl.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && !e.shiftKey && looksLikeLabel(state.q)) {
+    if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
-      state.mode = 'report';
+      if (looksLikeLabel(state.q)) setTab('label');
       render();
     }
   });
 
   $('#readBtn').addEventListener('click', function () {
-    state.mode = looksLikeLabel(state.q) ? 'report' : 'search';
+    if (looksLikeLabel(state.q)) setTab('label');
     render();
     out.scrollIntoView({ behavior:'smooth', block:'start' });
   });
 
   $('#clearBtn').addEventListener('click', function () {
-    state.q = ''; qEl.value = ''; state.mode = 'search'; state.filter = 'all';
+    state.q = ''; qEl.value = ''; state.product = null; state.filter = 'all';
     autosize(); render(); qEl.focus();
   });
 
   document.addEventListener('click', function (e) {
+    var tab = e.target.closest('.tab');
+    if (tab) {
+      setTab(tab.getAttribute('data-tab'));
+      render();
+      qEl.focus();
+      return;
+    }
+
     var demo = e.target.closest('[data-demo]');
     if (demo) {
       state.q = qEl.value = demo.getAttribute('data-demo');
-      state.mode = looksLikeLabel(state.q) ? 'report' : 'search';
+      setTab(demo.getAttribute('data-tab') || (looksLikeLabel(state.q) ? 'label' : 'ingredient'));
       autosize(); render();
+      return;
+    }
+
+    var prod = e.target.closest('[data-p]');
+    if (prod) {
+      state.product = +prod.getAttribute('data-p');
+      state.tab = 'product';
+      render();
+      out.scrollIntoView({ behavior:'smooth', block:'start' });
+      return;
+    }
+
+    if (e.target.closest('[data-back]')) {
+      state.product = null; render(); return;
+    }
+
+    if (e.target.closest('[data-uselabel]')) {
+      var p = PRODUCTS[state.product];
+      state.q = qEl.value = p.ing;
+      setTab('label');
+      autosize(); render();
+      qEl.focus();
+      qEl.setSelectionRange(0, qEl.value.length);
       return;
     }
     var chip = e.target.closest('[data-c]');
@@ -1615,7 +2384,8 @@ window.CONFLICTS = [
   });
 
   /* ——— boot ——— */
-  $('#registerCount').textContent = ING.length + ' ingredients on file';
+  PRODUCTS.forEach(function (p) { p._res = resolve(p.ing); });
+  $('#registerCount').innerHTML = PRODUCTS.length + ' products &middot; ' + ING.length + ' ingredients';
   renderChips();
   render();
 })();
