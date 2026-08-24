@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Label Reader</title>
+<meta name="description" content="Look up any skincare or makeup ingredient — or paste a whole label — and see what it does and whether it suits acne-prone, fungal-acne, rosacea, eczema, sensitive or pregnant skin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="wordmark"><span class="dot"></span>The Label Reader</div>
+    <div class="mast-note" id="registerCount">Register loading</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Ingredient register</p>
+    <h1>What is actually <em>in</em> that bottle.</h1>
+    <p>Type one ingredient, or paste the whole INCI list off the back of the packaging. You get what each thing does, what it is good for, and whether it suits your skin specifically — not a scare score.</p>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="led" aria-hidden="true"></span>
+        <span id="modeLabel">Search</span>
+        <span class="count" id="statusLine">Ready</span>
+      </div>
+      <div class="field">
+        <label for="q">Ingredient name or full ingredient list</label>
+        <textarea id="q" rows="1" spellcheck="false" autocomplete="off"
+          placeholder="niacinamide&#10;&#10;…or paste: Aqua, Glycerin, Isopropyl Myristate, Dimethicone, Parfum, Tocopherol"></textarea>
+        <div class="field-actions">
+          <button class="btn btn-primary" id="readBtn" type="button">Read label</button>
+          <button class="btn btn-ghost" id="clearBtn" type="button">Clear</button>
+        </div>
+      </div>
+      <div class="hints">
+        <span>Try</span>
+        <button class="hint" type="button" data-demo="salicylic acid">salicylic acid</button>
+        <button class="hint" type="button" data-demo="isopropyl myristate">isopropyl myristate</button>
+        <button class="hint" type="button" data-demo="niacinamide">niacinamide</button>
+        <button class="hint" type="button" data-demo="Aqua, Glycerin, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Niacinamide, Isopropyl Myristate, Dimethicone, Tocopherol, Parfum, Limonene, Phenoxyethanol">a real moisturiser label</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="profile" aria-label="Skin profile">
+  <div class="wrap">
+    <span class="profile-label">My skin</span>
+    <div id="chips" style="display:contents"></div>
+    <button class="chip chip-clear" id="chipClear" type="button" hidden>Reset</button>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap" id="output"></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>How to read a verdict</h3>
+        <div class="legend">
+          <div><i style="background:#4BE0A0;box-shadow:0 0 10px #4BE0A0"></i> Helps — actively treats this concern</div>
+          <div><i style="background:rgba(75,224,160,.55)"></i> Safe — no problem, use freely</div>
+          <div><i style="background:#2A2038"></i> Neutral — does nothing either way</div>
+          <div><i style="background:#FFC24D"></i> Caution — fine for some, trouble for others</div>
+          <div><i style="background:#FF5C7A;box-shadow:0 0 10px rgba(255,92,122,.6)"></i> Avoid — a known trigger for this concern</div>
+        </div>
+      </div>
+      <div>
+        <h3>Where the ratings come from</h3>
+        <p>Verdicts combine published comedogenicity data, dermatology guidance for acne, rosacea and atopic dermatitis, EU fragrance-allergen labelling, and the malassezia feeding profile that underlies fungal acne.</p>
+        <p>“Well-evidenced” marks ingredients with human clinical trial support, not just lab or marketing data.</p>
+      </div>
+      <div>
+        <h3>What comedogenic ratings actually are</h3>
+        <p>The 0–5 scale comes largely from mid-century tests on rabbit ears, at concentrations far above what any product contains. A high rating is a reason to watch an ingredient, not proof it will break you out.</p>
+        <p>How much is in the formula, what it is mixed with, and how long it sits on your skin all matter more than any single number.</p>
+      </div>
+    </div>
+    <p class="disclaim"><strong>This is not medical advice.</strong> Skin is individual, and the only real test is your own face. Nothing here diagnoses a condition or replaces a dermatologist — particularly for persistent acne, rosacea, eczema, or anything you are treating during pregnancy. Prescription ingredients are included for reference only.</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerName" tabindex="-1">
+  <div class="drawer-head">
+    <div class="cat" id="drawerCat"></div>
+    <h2 id="drawerName"></h2>
+    <p class="aka" id="drawerAka"></p>
+    <button class="close" id="closeBtn" type="button" aria-label="Close">&#215;</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
